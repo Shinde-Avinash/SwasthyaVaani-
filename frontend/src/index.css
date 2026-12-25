@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(200, 90, 23, 0.08), transparent 52%),
+      #F8F2E4;
+    background-attachment: fixed;
+    color: #1E1610;
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Gujarati", sans-serif;
+  }
+}
+
+/* Warm Temple-Sandstone & Antique-Brass Custom Scrollbar */
+.temple-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(184, 134, 45, 0.55) rgba(248, 242, 228, 0.6);
+}
+
+.temple-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.temple-scroll::-webkit-scrollbar-track {
+  background: rgba(248, 242, 228, 0.7);
+  border-radius: 9999px;
+}
+
+.temple-scroll::-webkit-scrollbar-thumb {
+  background: rgba(184, 134, 45, 0.55);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 253, 248, 0.6);
+}
+
+.temple-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(122, 28, 28, 0.65);
+}
+
+/* Sacred Scripture Ivory Sandstone Card with double antique brass border */
+.temple-card {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(184, 134, 45, 0.025) 0px,
+      rgba(184, 134, 45, 0.025) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    #FFFDF8;
+  border: 1px solid rgba(196, 154, 69, 0.68);
+  box-shadow:
+    0 14px 34px -12px rgba(122, 28, 28, 0.14),
+    0 4px 14px -4px rgba(184, 134, 45, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+.temple-card::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(196, 154, 69, 0.28);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.tala-rule {
+  border-top: 1px solid rgba(184, 134, 45, 0.42);
+}
+
+@keyframes lotusSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes chakraPulse {
+  0%, 100% { transform: scale(0.96); opacity: 0.78; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes haloRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 90, 23, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(200, 90, 23, 0.08); }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes doctorNod {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(0.6deg); }
+}
+
+.lotus-spin { animation: lotusSpin 14s linear infinite; }
+.chakra-pulse { animation: chakraPulse 1.6s ease-in-out infinite; }
+.active-halo { animation: haloRing 2.1s ease-in-out infinite; }
+.check-pop { animation: checkPop 0.3s ease-out forwards; }
+.soundwave-bar { animation: wavePulse 0.95s ease-in-out infinite; transform-origin: center; }
+.step-enter { animation: fadeSlideUp 0.3s ease-out forwards; }
+.doctor-speaking { animation: doctorNod 1.8s ease-in-out infinite; transform-origin: center bottom; }
+
+/* Print Styles for Step 4 Doctor Visit Card */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
