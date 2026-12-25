@@ -18,32 +18,36 @@ export default function GopuramHeader({
   onLanguageChange,
   activeTab,
   onTabChange,
+  onGoHome,
   hasResult,
   hasCustomKey,
   onOpenSettings,
 }) {
   return (
-    <header className="no-print shrink-0 z-30 bg-[#F8F2E4]/95 backdrop-blur-md border-b border-[#C49A45]/55 shadow-sm">
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#7A1C1C] via-[#C85A17] to-[#7A1C1C]" />
-
-      <div className="max-w-6xl w-full mx-auto px-3 sm:px-6 min-h-[52px] py-1.5 flex flex-wrap items-center justify-between gap-2">
-        {/* Brand Emblem */}
-        <div className="flex items-center gap-2 min-w-0">
+    <header className="no-print shrink-0 z-30 bg-[rgba(255,255,255,0.88)] backdrop-blur-md border-b border-[#D6E6EC] shadow-[0_4px_14px_rgba(20,43,52,0.06)]">
+      <div className="max-w-6xl w-full mx-auto px-3 sm:px-6 min-h-[54px] py-1.5 flex flex-wrap items-center justify-between gap-2">
+        {/* Clickable Brand Emblem -> Navigate to Home Page (Step 1) */}
+        <button
+          type="button"
+          onClick={onGoHome}
+          aria-label="Go to SwasthyaVaani home page"
+          className="flex items-center gap-2 min-w-0 cursor-pointer hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#089E26]/40 rounded-lg px-1 py-0.5 text-left"
+        >
           <LotusStethoscopeEmblem className="w-8 h-8 shrink-0" />
           <div className="flex items-baseline gap-2 truncate">
-            <h1 className="font-display text-lg sm:text-2xl font-bold text-[#7A1C1C] leading-none">
+            <span className="font-display text-lg sm:text-2xl font-bold text-[#36281F] leading-none">
               SwasthyaVaani
-            </h1>
-            <span className="hidden sm:inline text-xs font-semibold text-[#C85A17]">
+            </span>
+            <span className="hidden sm:inline text-xs font-semibold text-[#EE8828]">
               स्वास्थ्यवाणी
             </span>
           </div>
-        </div>
+        </button>
 
         {/* Language Selector + View Tabs + Settings Gear */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 bg-[#FFFDF8] border border-[#C49A45]/60 rounded-lg px-2 py-1 shadow-sm">
-            <Languages className="w-3.5 h-3.5 text-[#C85A17] shrink-0" />
+          <div className="flex items-center gap-1.5 bg-[#FFFFFF] border border-[#D6E6EC] hover:bg-[#F1F7FA] rounded-lg px-2 py-1 shadow-sm transition-colors">
+            <Languages className="w-3.5 h-3.5 text-[#D67215] shrink-0" />
             <label htmlFor="language-select" className="sr-only">
               Select Language
             </label>
@@ -51,7 +55,7 @@ export default function GopuramHeader({
               id="language-select"
               value={language}
               onChange={(e) => onLanguageChange(e.target.value)}
-              className="bg-transparent text-xs sm:text-sm font-semibold text-[#1E1610] focus:outline-none cursor-pointer max-w-[130px] sm:max-w-none"
+              className="bg-transparent text-xs sm:text-sm font-semibold text-[#36281F] focus:outline-none cursor-pointer max-w-[130px] sm:max-w-none"
             >
               {LANGUAGES.map((lang) => (
                 <option key={lang.code} value={lang.code}>
@@ -63,15 +67,15 @@ export default function GopuramHeader({
 
           <nav
             aria-label="Workspace Views"
-            className="flex items-center bg-[#EFE4CE] p-0.5 rounded-lg border border-[#C49A45]/45"
+            className="flex items-center bg-[#F1F7FA] p-0.5 rounded-lg border border-[#D6E6EC]"
           >
             <button
               type="button"
               onClick={() => onTabChange("patient")}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
                 activeTab === "patient"
-                  ? "bg-[#7A1C1C] text-white shadow-sm"
-                  : "text-[#5C4938] hover:text-[#7A1C1C]"
+                  ? "bg-[#089E26] hover:bg-[#067D1E] text-white shadow-sm"
+                  : "text-[#6A584C] hover:text-[#36281F]"
               }`}
             >
               <HeartHandshake className="w-3.5 h-3.5" />
@@ -82,15 +86,15 @@ export default function GopuramHeader({
               onClick={() => onTabChange("beta")}
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-all ${
                 activeTab === "beta"
-                  ? "bg-[#C85A17] text-white shadow-sm"
-                  : "text-[#5C4938] hover:text-[#C85A17]"
+                  ? "bg-[#089E26] hover:bg-[#067D1E] text-white shadow-sm"
+                  : "text-[#6A584C] hover:text-[#36281F]"
               }`}
             >
               <FlaskConical className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Beta Tester Lab</span>
               <span className="sm:hidden">Lab</span>
               {hasResult && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#1B6B4A]" title="Telemetry Ready" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#089E26]" title="Telemetry Ready" />
               )}
             </button>
           </nav>
@@ -101,12 +105,12 @@ export default function GopuramHeader({
             onClick={onOpenSettings}
             title={hasCustomKey ? "Sarvam API Key configured" : "Add your Sarvam API Key"}
             aria-label="Sarvam API Key Settings"
-            className="relative p-1.5 rounded-lg bg-[#FFFDF8] border border-[#C49A45]/60 text-[#7A1C1C] hover:bg-[#F7EFE0] shadow-sm transition-colors"
+            className="relative p-1.5 rounded-lg bg-[#FFFFFF] border border-[#D6E6EC] text-[#36281F] hover:bg-[#F1F7FA] shadow-sm transition-colors"
           >
             <Settings className="w-4 h-4" />
             <span
-              className={`absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full border border-[#FFFDF8] ${
-                hasCustomKey ? "bg-[#1B6B4A]" : "bg-[#B4690E]"
+              className={`absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full border border-[#FFFFFF] ${
+                hasCustomKey ? "bg-[#089E26]" : "bg-[#D67215]"
               }`}
             />
           </button>

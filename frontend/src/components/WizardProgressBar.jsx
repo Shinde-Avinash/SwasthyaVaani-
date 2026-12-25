@@ -23,27 +23,23 @@ export default function WizardProgressBar({
   const activeTitle = steps[currentStep - 1]?.label || "";
 
   return (
-    <div className="bg-[#FFFDF8]/95 border border-[#C49A45]/55 rounded-xl py-2 px-3 sm:px-4 shadow-sm">
+    <div className="bg-[rgba(255,255,255,0.92)] border border-[#D6E6EC] rounded-xl py-2 px-3 sm:px-4 shadow-[0_4px_14px_rgba(20,43,52,0.06)]">
       <div className="flex items-center justify-between gap-3">
-        {/* Left: Percentage Badge + Active Step Name on Mobile */}
+        {/* Left: Percentage Badge with Red % */}
         <div className="flex items-center gap-2 shrink-0">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#7A1C1C] text-white shadow-sm">
-            Step {currentStep} of 4 · {pct}%
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#FFFFFF] border border-[#DC2626] text-[#36281F] shadow-sm">
+            <span>Step {currentStep} of 4 ·</span>
+            <span className="text-[#DC2626] font-extrabold">{pct}%</span>
           </span>
-          <span className="sm:hidden text-xs font-semibold text-[#7A1C1C]">
+          <span className="sm:hidden text-xs font-semibold text-[#36281F]">
             {activeTitle}
           </span>
         </div>
 
-        {/* Center: Animated Sacred-Gold Journey Track */}
+        {/* Center: Red + Green Nodes with Blue Middle Connecting Line */}
         <div className="relative flex-1 max-w-xl mx-2 hidden sm:flex items-center justify-between">
-          {/* Background Track */}
-          <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-1.5 bg-[#E6D5B8]/60 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-[#1B6B4A] via-[#C85A17] to-[#B8862D] transition-all duration-700 ease-out rounded-full"
-              style={{ width: `${((currentStep - 1) / 3) * 100}%` }}
-            />
-          </div>
+          {/* Strict Blue (#2563EB) Middle Horizontal Line */}
+          <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-[3px] bg-[#2563EB] rounded-full" />
 
           {steps.map((item) => {
             const isDone = currentStep > item.step;
@@ -59,12 +55,12 @@ export default function WizardProgressBar({
                 onClick={() => canJump && onStepClick(item.step)}
                 className={`relative z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-all duration-300 disabled:cursor-default ${
                   isDisabledByGuardrail
-                    ? "bg-[#FAF5EB] text-[#5C4938]/40 border-[#C49A45]/25 opacity-50"
+                    ? "bg-[#FFFFFF] text-[#DC2626] border-[#DC2626] opacity-55"
                     : isActive
-                    ? "bg-gradient-to-r from-[#7A1C1C] to-[#C85A17] text-white border-[#7A1C1C] active-halo scale-105"
+                    ? "bg-[#089E26] text-white border-[#089E26] active-halo scale-105"
                     : isDone
-                    ? "bg-[#1B6B4A] text-white border-[#1B6B4A] hover:opacity-95"
-                    : "bg-[#FFFDF8] text-[#5C4938] border-[#C49A45]/50"
+                    ? "bg-[#089E26] text-white border-[#089E26] hover:bg-[#067D1E]"
+                    : "bg-[#FFFFFF] text-[#DC2626] border-[#DC2626]"
                 }`}
               >
                 <span className="font-bold flex items-center justify-center">
@@ -80,17 +76,21 @@ export default function WizardProgressBar({
           })}
         </div>
 
-        {/* Mobile Compact Progress Bar */}
-        <div className="flex-1 sm:hidden h-2 bg-[#E6D5B8]/70 rounded-full overflow-hidden">
+        {/* Mobile Compact Dual-Tone Progress Bar (Green completed / Red remaining) */}
+        <div className="flex-1 sm:hidden h-2 bg-[#DC2626]/20 border border-[#DC2626]/40 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-[#1B6B4A] via-[#C85A17] to-[#B8862D] transition-all duration-700 ease-out rounded-full"
+            className="h-full bg-[#089E26] transition-all duration-700 ease-out rounded-full"
             style={{ width: `${pct}%` }}
           />
         </div>
 
-        {/* Right: Remaining status */}
-        <span className="text-xs font-medium text-[#5C4938] shrink-0 hidden md:inline">
-          {pct === 100 ? "Complete" : `${100 - pct}% remaining`}
+        {/* Right: Remaining % in Red */}
+        <span className="text-xs font-bold shrink-0 hidden md:inline">
+          {pct === 100 ? (
+            <span className="text-[#089E26]">Complete</span>
+          ) : (
+            <span className="text-[#DC2626]">{100 - pct}% remaining</span>
+          )}
         </span>
       </div>
     </div>

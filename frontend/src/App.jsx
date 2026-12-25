@@ -27,6 +27,8 @@ export default function App() {
   const [loadingStage, setLoadingStage] = useState(0);
   const [toast, setToast] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [qaOpen, setQaOpen] = useState(false);
   const [hasCustomKey, setHasCustomKey] = useState(() => Boolean(getSavedSarvamKey()));
   const stageTimerRef = useRef(null);
 
@@ -41,6 +43,17 @@ export default function App() {
     { key: "llm", label: `Simplifying in ${langName}`, detail: "Sarvam 105B" },
     { key: "tts", label: "Preparing Doctor's Voice", detail: "Bulbul v4 Pro" },
   ];
+
+  const handleGoHome = () => {
+    if (isLocked) return;
+    setActiveTab("patient");
+    setCurrentStep(1);
+    setSettingsOpen(false);
+    setChatOpen(false);
+    setQaOpen(false);
+    setToast(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const runAnalysis = async (formData, targetStepAfter = 2) => {
     setToast(null);
@@ -79,7 +92,6 @@ export default function App() {
   };
 
   const handleAnalyzeFile = (file) => {
-    // Clear previous report state immediately so no stale data is ever shown
     setResult(null);
     const fd = new FormData();
     fd.append("file", file);
@@ -181,7 +193,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col relative">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col relative bg-transparent">
       {/* Background content locked (read-only) while loading */}
       <div
         className={`flex-1 min-h-0 flex flex-col ${
@@ -194,12 +206,13 @@ export default function App() {
           onLanguageChange={handleLanguageChange}
           activeTab={activeTab}
           onTabChange={setActiveTab}
+          onGoHome={handleGoHome}
           hasResult={Boolean(result)}
           hasCustomKey={hasCustomKey}
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
-        <main className="flex-1 min-h-0 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-col justify-center gap-2.5">
+        <main className="flex-1 min-h-0 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-col justify-center gap-2.5 bg-transparent">
           {activeTab === "patient" ? (
             <>
               <div className="no-print shrink-0">
@@ -236,6 +249,8 @@ export default function App() {
                     onDoctorGenderChange={handleDoctorGenderChange}
                     isVoiceSwitching={isVoiceSwitching}
                     onToast={setToast}
+                    qaOpen={qaOpen}
+                    onQaOpenChange={setQaOpen}
                     onBack={() => setCurrentStep(1)}
                     onNext={() =>
                       transitionToStep(
@@ -276,9 +291,9 @@ export default function App() {
         </main>
 
         {/* Slim Single-Line Medical Disclaimer Footer */}
-        <footer className="no-print shrink-0 border-t border-[#C49A45]/40 bg-[#FFFDF8]/85 py-2 px-4 text-center">
-          <p className="max-w-5xl mx-auto text-[11px] text-[#5C4938] sm:truncate">
-            <strong className="text-[#7A1C1C]">Medical Disclaimer:</strong> SwasthyaVaani is an educational explainer powered by Sarvam AI and is not a substitute for professional medical advice. Always consult a qualified physician.
+        <footer className="no-print shrink-0 border-t border-[#D6E6EC] bg-[rgba(255,255,255,0.88)] backdrop-blur-md py-2 px-4 text-center">
+          <p className="max-w-5xl mx-auto text-[11px] text-[#6A584C] sm:truncate">
+            <strong className="text-[#36281F]">Medical Disclaimer:</strong> SwasthyaVaani is an educational explainer powered by Sarvam AI and is not a substitute for professional medical advice. Always consult a qualified physician.
           </p>
         </footer>
       </div>
@@ -292,6 +307,8 @@ export default function App() {
         doctorGender={doctorGender}
         onSttLatency={setSttMs}
         onToast={setToast}
+        open={chatOpen}
+        onOpenChange={setChatOpen}
         disabled={isLocked}
       />
 
@@ -313,11 +330,11 @@ export default function App() {
       {/* Full-Screen Read-Only Loader Overlay */}
       {isLocked && (
         <div
-          className="fixed inset-0 z-50 bg-[#231C16]/35 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#142B34]/25 backdrop-blur-[3px] flex items-center justify-center p-4"
           role="status"
           aria-live="polite"
         >
-          <TempleCard pillars className="max-w-xl w-full overflow-hidden shadow-2xl">
+          <TempleCard pillars className="max-w-xl w-full overflow-hidden shadow-2xl bg-[#FFFFFF]">
             <CulturalLotusLoader
               title={
                 transitionLabel ||

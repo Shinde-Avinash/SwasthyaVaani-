@@ -128,7 +128,7 @@ export default function ReportQAModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#231C16]/45 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#142B34]/35 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Ask About This Report"
@@ -139,28 +139,33 @@ export default function ReportQAModal({
         className="hidden"
       />
 
-      <TempleCard pillars className="max-w-2xl w-full h-[78vh] max-h-[580px] flex flex-col overflow-hidden shadow-2xl step-enter">
-        <ToranaArchHeader
-          title="Ask About This Report"
-          subtitle={`Voice & text Q&A in ${langLabel}`}
-          badge="Sarvam 105B + Saaras v4"
-          leftAction={
-            <Sparkles className="w-4 h-4 text-[#C85A17] shrink-0" />
-          }
-        />
-
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close modal"
-          className="absolute top-3 right-3 z-20 p-1.5 rounded-lg bg-[#FFFDF8]/90 border border-[#C49A45]/45 text-[#7A1C1C] hover:bg-[#F7EFE0] transition-colors"
-        >
-          <X className="w-4 h-4" />
-        </button>
+      <TempleCard pillars className="max-w-2xl w-full h-[78vh] max-h-[580px] flex flex-col overflow-hidden shadow-2xl step-enter bg-[#FFFFFF]">
+        {/* Espresso Header with Orange Subtitle */}
+        <div className="px-5 py-3 bg-[#36281F] text-white flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2.5">
+            <Sparkles className="w-4 h-4 text-[#EE8828] shrink-0" />
+            <div>
+              <h2 className="font-display text-lg font-bold leading-tight text-white">
+                Ask About This Report
+              </h2>
+              <p className="text-[11px] text-[#EE8828] font-medium">
+                Sarvam 105B + Saaras v4 · Voice & text Q&A in {langLabel}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="p-1.5 rounded-lg hover:bg-white/15 text-white transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
         {/* Quick-Tap Starter Chips */}
-        <div className="px-5 py-2.5 border-b border-[#E4D1B0] bg-[#FAF5EB]/80 flex flex-wrap items-center gap-2 shrink-0">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A1C1C]">
+        <div className="px-5 py-2.5 border-b border-[#E6DCD2] bg-[#F8FCFD] flex flex-wrap items-center gap-2 shrink-0">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#D67215]">
             Quick Ask:
           </span>
           {STARTER_CHIPS.map((chip) => (
@@ -169,7 +174,7 @@ export default function ReportQAModal({
               type="button"
               disabled={sending}
               onClick={() => sendQuery(chip)}
-              className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FFFDF8] border border-[#C49A45]/55 text-[#7A1C1C] hover:border-[#C85A17] hover:bg-[#FDF6E7] transition-colors"
+              className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#E6DCD2] text-[#36281F] hover:border-[#EE8828] hover:bg-[#FFF4EA] transition-colors"
             >
               {chip}
             </button>
@@ -177,7 +182,7 @@ export default function ReportQAModal({
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto temple-scroll px-5 py-3.5 space-y-3 bg-[#FAF5EB]/40">
+        <div className="flex-1 overflow-y-auto temple-scroll px-5 py-3.5 space-y-3 bg-[#FFFFFF]">
           {messages.map((m, idx) => (
             <div
               key={idx}
@@ -188,8 +193,8 @@ export default function ReportQAModal({
               <div
                 className={`max-w-[82%] px-3.5 py-2.5 rounded-xl text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "bg-gradient-to-r from-[#7A1C1C] to-[#C85A17] text-white rounded-br-sm"
-                    : "bg-[#FFFDF8] border border-[#C49A45]/45 text-[#1E1610] rounded-bl-sm shadow-sm"
+                    ? "bg-[#36281F] text-white rounded-br-sm"
+                    : "bg-[#F8F5F1] border border-[#E6DCD2] text-[#36281F] rounded-bl-sm"
                 }`}
               >
                 <p>{m.content}</p>
@@ -197,7 +202,7 @@ export default function ReportQAModal({
                   <button
                     type="button"
                     onClick={() => handleListen(m.content, idx)}
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#C85A17] hover:text-[#7A1C1C] transition-colors"
+                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#D67215] hover:text-[#36281F] transition-colors"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
                     <span>{playingIdx === idx ? "Playing…" : "Listen"}</span>
@@ -207,8 +212,8 @@ export default function ReportQAModal({
             </div>
           ))}
           {(sending || isTranscribing) && (
-            <div className="flex items-center gap-2 text-xs text-[#7A1C1C]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#C85A17]" />
+            <div className="flex items-center gap-2 text-xs text-[#D67215]">
+              <Loader2 className="w-4 h-4 animate-spin text-[#EE8828]" />
               <span>
                 {isTranscribing ? "Transcribing your voice…" : "Consulting your report…"}
               </span>
@@ -223,7 +228,7 @@ export default function ReportQAModal({
             e.preventDefault();
             sendQuery(input);
           }}
-          className="px-5 py-3 border-t border-[#E4D1B0] bg-[#FFFDF8] flex items-center gap-2 shrink-0"
+          className="px-5 py-3 border-t border-[#E6DCD2] bg-[#F8FCFD] flex items-center gap-2 shrink-0"
         >
           <input
             type="text"
@@ -234,7 +239,7 @@ export default function ReportQAModal({
                 ? "Listening… click stop when done"
                 : `Ask or tap mic in ${langLabel}…`
             }
-            className="flex-1 px-3.5 py-2 rounded-xl bg-[#FAF5EB] border border-[#C49A45]/50 text-sm text-[#1E1610] focus:outline-none focus:border-[#C85A17]"
+            className="flex-1 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E6DCD2] text-sm text-[#36281F] focus:outline-none focus:border-[#EE8828]"
           />
           <button
             type="button"
@@ -244,8 +249,8 @@ export default function ReportQAModal({
             aria-label={isRecording ? "Stop recording" : "Start voice recording"}
             className={`p-2.5 rounded-xl border transition-all shrink-0 ${
               isRecording
-                ? "bg-[#A62323] text-white border-[#A62323] animate-pulse"
-                : "bg-[#FDF6E7] text-[#7A1C1C] border-[#C49A45]/60 hover:bg-[#F7E8C8]"
+                ? "bg-[#DC2626] text-white border-[#DC2626] animate-pulse"
+                : "bg-[#FFFFFF] text-[#36281F] border-[#E6DCD2] hover:border-[#EE8828] hover:bg-[#FFF4EA]"
             }`}
           >
             {isRecording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -253,7 +258,7 @@ export default function ReportQAModal({
           <button
             type="submit"
             disabled={sending || isRecording || !input.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#7A1C1C] to-[#C85A17] text-white text-sm font-semibold disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EE8828] hover:bg-[#D67215] text-[#36281F] text-sm font-semibold disabled:opacity-50 transition-colors"
           >
             <Send className="w-4 h-4" />
             <span>Ask</span>

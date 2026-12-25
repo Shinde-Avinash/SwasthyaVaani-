@@ -28,9 +28,9 @@ export default function UploadMandapa({
       />
 
       <div className="flex-1 flex flex-col justify-center items-center px-4 sm:px-10 py-5 gap-4 min-h-0">
-        {/* Centered Self-Contained Sandstone Pill Voice Tone Selector */}
-        <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2 bg-[#F7EFE0] border border-[#DFC9A3] rounded-full p-1.5 shadow-sm">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#7A5C3E] pl-2.5 pr-1">
+        {/* Centered Pill Voice Tone Selector */}
+        <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2 bg-[#F1F7FA] border border-[#D6E6EC] rounded-full p-1.5 shadow-sm">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#D67215] pl-2.5 pr-1">
             Voice Tone:
           </span>
           <button
@@ -38,13 +38,13 @@ export default function UploadMandapa({
             onClick={() => onVoicePresetChange("warm_doctor")}
             className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               voicePreset === "warm_doctor"
-                ? "bg-[#7A1F1F] text-white shadow-sm"
-                : "text-ink/80 hover:text-[#7A1F1F]"
+                ? "bg-[#089E26] hover:bg-[#067D1E] text-white shadow-sm"
+                : "text-[#6A584C] hover:text-[#36281F]"
             }`}
           >
             <Stethoscope className="w-3.5 h-3.5" />
             <span>Warm Family Doctor</span>
-            <span className="hidden sm:inline text-[11px] opacity-80 font-normal">
+            <span className="hidden sm:inline text-[11px] opacity-85 font-normal">
               · Calm & clear
             </span>
           </button>
@@ -54,19 +54,19 @@ export default function UploadMandapa({
             onClick={() => onVoicePresetChange("gentle_caregiver")}
             className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               voicePreset === "gentle_caregiver"
-                ? "bg-[#7A1F1F] text-white shadow-sm"
-                : "text-ink/80 hover:text-[#7A1F1F]"
+                ? "bg-[#089E26] hover:bg-[#067D1E] text-white shadow-sm"
+                : "text-[#6A584C] hover:text-[#36281F]"
             }`}
           >
             <Heart className="w-3.5 h-3.5" />
             <span>Gentle Caregiver (Seniors)</span>
-            <span className="hidden sm:inline text-[11px] opacity-80 font-normal">
+            <span className="hidden sm:inline text-[11px] opacity-85 font-normal">
               · Slower pace
             </span>
           </button>
         </div>
 
-        {/* Center-Aligned Temple Dropzone */}
+        {/* Center-Aligned Sky-Mist Dropzone */}
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -88,8 +88,8 @@ export default function UploadMandapa({
           }}
           className={`w-full flex-1 max-h-[260px] border-2 border-dashed rounded-2xl py-6 px-6 transition-all cursor-pointer flex flex-col items-center justify-center text-center gap-2.5 ${
             isDragging
-              ? "border-saffron bg-saffron/10 shadow-inner"
-              : "border-brass/60 bg-sandstone-ivory/85 hover:bg-[#FFF9EE] hover:border-saffron"
+              ? "border-[#089E26] bg-[#EAF7ED]/60 shadow-inner"
+              : "border-[#A6C6D4] bg-[#F8FCFD] hover:bg-[#EDF6F9]/70 hover:border-[#089E26]"
           }`}
         >
           <input
@@ -100,27 +100,27 @@ export default function UploadMandapa({
             onChange={(e) => handleFiles(e.target.files)}
           />
 
-          <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#7A1F1F]/15 to-saffron/20 border border-brass/45 text-[#7A1F1F] flex items-center justify-center shadow-sm">
+          <div className="w-11 h-11 rounded-full bg-[#EAF7ED] border border-[#089E26]/30 text-[#089E26] flex items-center justify-center shadow-sm">
             <Upload className="w-5 h-5" />
           </div>
 
-          <p className="font-display text-xl sm:text-2xl font-bold text-[#7A1F1F] leading-snug">
+          <p className="font-display text-xl sm:text-2xl font-bold text-[#36281F] leading-snug">
             Drop your Lab Report or Prescription here
           </p>
 
-          <p className="text-xs sm:text-sm text-ink/70">
-            Supports <strong>JPG, PNG, or PDF</strong> · Instant empathetic voice & visual breakdown
+          <p className="text-xs sm:text-sm text-[#6A584C]">
+            Supports <strong className="text-[#36281F]">JPG, PNG, or PDF</strong> · Instant empathetic voice & visual breakdown
           </p>
 
-          <span className="mt-1 h-10 px-5 rounded-full inline-flex items-center gap-2 bg-gradient-to-r from-[#8B2323] to-[#C85A17] text-white text-sm font-medium shadow-sm">
+          <span className="mt-1 h-10 px-5 rounded-full inline-flex items-center gap-2 bg-[#089E26] hover:bg-[#067D1E] text-white text-sm font-medium shadow-[0_4px_14px_rgba(8,158,38,0.25)] transition-colors">
             Choose Medical Document
           </span>
         </div>
 
-        {/* Subtle Tala-Patra Double Rule */}
-        <div className="w-full tala-rule pt-2 flex items-center justify-between text-xs text-ink/65">
+        {/* Subtle Double Rule */}
+        <div className="w-full tala-rule pt-2 flex items-center justify-between text-xs text-[#6A584C]">
           <span>Powered by Sarvam Document AI · Sarvam 105B · Bulbul v4 Pro</span>
-          <span className="hidden sm:inline">Private & Educational</span>
+          <span className="hidden sm:inline text-[#D67215] font-medium">Private & Educational</span>
         </div>
       </div>
     </TempleCard>

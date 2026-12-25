@@ -19,19 +19,19 @@ export default function ToastNotification({ toast, onDismiss }) {
     <div
       role="alert"
       aria-live="assertive"
-      className="fixed top-16 right-4 sm:right-5 z-50 max-w-md w-[calc(100vw-2rem)] sm:w-auto step-enter"
+      className="no-print fixed top-16 right-4 sm:right-5 z-50 max-w-md w-[calc(100vw-2rem)] sm:w-auto step-enter"
     >
       <div
         className={`flex items-start gap-2.5 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-sm transition-all ${
           isError
-            ? "bg-[#FDF2F2] border-[#A62323] text-[#7A1C1C]"
-            : "bg-[#ECF7F1] border-[#1B6B4A] text-[#145339]"
+            ? "bg-[#FDF2F2] border-[#A62626] text-[#A62626]"
+            : "bg-[#ECF7F3] border-[#166B54] text-[#166B54]"
         }`}
       >
         {isError ? (
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#A62323]" />
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#A62626]" />
         ) : (
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#1B6B4A]" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#166B54]" />
         )}
         <p className="text-xs sm:text-sm font-medium leading-snug flex-1">
           {toast.message}
@@ -41,7 +41,7 @@ export default function ToastNotification({ toast, onDismiss }) {
           onClick={onDismiss}
           aria-label="Dismiss notification"
           className={`p-1 rounded-md shrink-0 transition-colors ${
-            isError ? "hover:bg-[#FDE8E8]" : "hover:bg-[#D5EFE1]"
+            isError ? "hover:bg-[#F0C2C2]/40" : "hover:bg-[#B5E0D3]/40"
           }`}
         >
           <X className="w-3.5 h-3.5" />

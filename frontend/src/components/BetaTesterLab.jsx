@@ -126,12 +126,12 @@ export default function BetaTesterLab({
   if (!result) {
     return (
       <TempleCard pillars className="p-10 text-center space-y-3">
-        <FlaskConical className="w-10 h-10 text-saffron mx-auto" />
-        <h2 className="font-display text-2xl font-bold text-kumkum">
+        <FlaskConical className="w-10 h-10 text-[#EE8828] mx-auto" />
+        <h2 className="font-display text-2xl font-bold text-[#36281F]">
           Bulbul v4 Pro Beta Tester Lab
         </h2>
-        <p className="text-base text-ink/75 max-w-xl mx-auto">
-          Run any sample or upload a medical report in the <strong>Patient Guide</strong> tab first to inspect live Sarvam pipeline latencies, Indian medical pronunciation stress-tests, and export a Beta Feedback Report.
+        <p className="text-base text-[#6A584C] max-w-xl mx-auto">
+          Upload a medical report in the <strong className="text-[#36281F]">Patient Guide</strong> tab first to inspect live Sarvam pipeline latencies, Indian medical pronunciation stress-tests, and export a Beta Feedback Report.
         </p>
       </TempleCard>
     );
@@ -144,8 +144,8 @@ export default function BetaTesterLab({
       <audio ref={replayAudioRef} className="hidden" />
 
       {/* Powered by 4 Sarvam APIs Live Depth Strip */}
-      <div className="rounded-xl bg-[#FFFDF8] border border-[#C49A45]/55 px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#7A1C1C]">
+      <div className="rounded-xl bg-[#FFFFFF] border border-[#D6E6EC] px-4 py-2.5 shadow-[0_4px_14px_rgba(20,43,52,0.05)] flex flex-wrap items-center justify-between gap-3">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#D67215]">
           Sarvam 4-API Stack
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -157,17 +157,17 @@ export default function BetaTesterLab({
           ].map((api) => (
             <div
               key={api.name}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF5EB] border border-[#C49A45]/45 text-xs"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F1F7FA] border border-[#D6E6EC] text-xs"
             >
               <span
                 className={`w-2 h-2 rounded-full ${
                   api.ms !== null && api.ms !== undefined
-                    ? "bg-[#1B6B4A]"
-                    : "bg-[#B4690E]/60"
+                    ? "bg-[#089E26]"
+                    : "bg-[#EE8828]"
                 }`}
               />
-              <span className="font-semibold text-[#1E1610]">{api.name}</span>
-              <span className="text-[#5C4938]">
+              <span className="font-semibold text-[#36281F]">{api.name}</span>
+              <span className="text-[#6A584C]">
                 ({api.ms !== null && api.ms !== undefined ? `${api.ms} ms` : api.role})
               </span>
             </div>
@@ -208,16 +208,16 @@ export default function BetaTesterLab({
             ].map((item) => (
               <div
                 key={item.label}
-                className="p-4 rounded-xl bg-sandstone-ivory border border-brass/40"
+                className="p-4 rounded-xl bg-[#F1F7FA] border border-[#D6E6EC]"
               >
-                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kumkum">
-                  <Activity className="w-3.5 h-3.5 text-saffron" />
+                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D67215]">
+                  <Activity className="w-3.5 h-3.5 text-[#EE8828]" />
                   <span>{item.label}</span>
                 </div>
-                <div className="text-2xl font-bold text-ink mt-1">
-                  {item.ms} <span className="text-sm font-normal text-ink/70">ms</span>
+                <div className="text-2xl font-bold text-[#36281F] mt-1">
+                  {item.ms} <span className="text-sm font-normal text-[#6A584C]">ms</span>
                 </div>
-                <div className="text-xs text-ink/65 mt-1 truncate" title={item.model}>
+                <div className="text-xs text-[#6A584C] mt-1 truncate" title={item.model}>
                   {item.model || "N/A"}
                 </div>
               </div>
@@ -225,7 +225,7 @@ export default function BetaTesterLab({
           </div>
 
           {telemetry.notes && (
-            <div className="text-sm bg-haldi/10 border border-haldi/35 text-ink rounded-xl px-4 py-2.5">
+            <div className="text-sm bg-[#FDF6E9] border border-[#EDD3A1] text-[#36281F] rounded-xl px-4 py-2.5">
               <strong>Diagnostic Note:</strong> {telemetry.notes}
             </div>
           )}
@@ -246,18 +246,18 @@ export default function BetaTesterLab({
               return (
                 <div
                   key={key}
-                  className="p-4 rounded-xl bg-sandstone-ivory/80 border border-brass/40 flex items-start justify-between gap-3"
+                  className="p-4 rounded-xl bg-[#F1F7FA] border border-[#D6E6EC] flex items-start justify-between gap-3"
                 >
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-sm px-2 py-0.5 rounded bg-kumkum/10 text-kumkum">
+                      <span className="font-mono font-bold text-sm px-2 py-0.5 rounded bg-[#FFF4EA] text-[#D67215]">
                         {tok.token}
                       </span>
-                      <span className="text-xs uppercase tracking-wider text-ink/60">
+                      <span className="text-xs uppercase tracking-wider text-[#6A584C]">
                         {tok.category.replace("_", " ")}
                       </span>
                     </div>
-                    <p className="text-sm text-ink/80 line-clamp-2">
+                    <p className="text-sm text-[#36281F] line-clamp-2">
                       {tok.context_sentence}
                     </p>
                   </div>
@@ -265,7 +265,7 @@ export default function BetaTesterLab({
                     type="button"
                     disabled={isBusy}
                     onClick={() => handleReplay(tok.context_sentence, key)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-saffron hover:bg-kumkum text-sandstone-cream text-xs font-semibold shrink-0 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#089E26] hover:bg-[#067D1E] text-white text-xs font-semibold shrink-0 transition-colors"
                   >
                     {isBusy ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -280,12 +280,12 @@ export default function BetaTesterLab({
           </div>
 
           {/* Custom Stress-Test Input */}
-          <div className="pt-2 border-t border-brass/30 space-y-2">
+          <div className="pt-2 border-t border-[#CADCE3] space-y-2">
             <label
               htmlFor="custom-stress"
-              className="flex items-center gap-1.5 text-sm font-semibold text-kumkum"
+              className="flex items-center gap-1.5 text-sm font-semibold text-[#36281F]"
             >
-              <Sparkles className="w-4 h-4 text-saffron" />
+              <Sparkles className="w-4 h-4 text-[#EE8828]" />
               <span>Custom Bulbul v4 Pro Stress-Test Sentence</span>
             </label>
             <div className="flex flex-col sm:flex-row gap-2">
@@ -294,13 +294,13 @@ export default function BetaTesterLab({
                 type="text"
                 value={customPhrase}
                 onChange={(e) => setCustomPhrase(e.target.value)}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-sandstone-ivory border border-brass/50 text-base text-ink focus:outline-none focus:border-saffron"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-[#F8FCFD] border border-[#D6E6EC] text-base text-[#36281F] focus:outline-none focus:border-[#089E26]"
               />
               <button
                 type="button"
                 disabled={replayingToken === "custom"}
                 onClick={() => handleReplay(customPhrase, "custom")}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-kumkum hover:bg-saffron text-sandstone-cream font-semibold text-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#089E26] hover:bg-[#067D1E] text-white font-semibold text-sm transition-colors"
               >
                 {replayingToken === "custom" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -311,7 +311,7 @@ export default function BetaTesterLab({
               </button>
             </div>
             {replayInfo && (
-              <p className="text-xs text-tulsi font-medium">
+              <p className="text-xs text-[#166B54] font-medium">
                 Last replay: {replayInfo.tts_ms} ms · Model: {replayInfo.model_used} ({replayInfo.mode})
               </p>
             )}
@@ -335,10 +335,10 @@ export default function BetaTesterLab({
             ].map((metric) => (
               <div
                 key={metric.key}
-                className="p-4 rounded-xl bg-sandstone-ivory border border-brass/35 flex items-center justify-between gap-3"
+                className="p-4 rounded-xl bg-[#F1F7FA] border border-[#D6E6EC] flex items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  <Sliders className="w-4 h-4 text-saffron" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#36281F]">
+                  <Sliders className="w-4 h-4 text-[#EE8828]" />
                   <span>{metric.label}</span>
                 </div>
                 <div className="flex items-center gap-1">
@@ -351,8 +351,8 @@ export default function BetaTesterLab({
                       }
                       className={`w-8 h-8 rounded-lg text-sm font-bold transition-all ${
                         ratings[metric.key] === val
-                          ? "bg-kumkum text-sandstone-cream shadow-sm"
-                          : "bg-sandstone-cream border border-brass/35 text-ink/75 hover:border-saffron"
+                          ? "bg-[#089E26] text-white shadow-sm"
+                          : "bg-[#FFFFFF] border border-[#D6E6EC] text-[#6A584C] hover:border-[#089E26]"
                       }`}
                     >
                       {val}
@@ -365,7 +365,7 @@ export default function BetaTesterLab({
 
           {/* Issue Tags */}
           <div>
-            <div className="text-sm font-semibold text-kumkum mb-2">
+            <div className="text-sm font-semibold text-[#36281F] mb-2">
               Flag Observed Issues (Optional)
             </div>
             <div className="flex flex-wrap gap-2">
@@ -378,8 +378,8 @@ export default function BetaTesterLab({
                     onClick={() => toggleTag(tag)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all ${
                       selected
-                        ? "bg-sindoor/10 border-sindoor text-sindoor"
-                        : "bg-sandstone-ivory border-brass/40 text-ink/80 hover:border-saffron"
+                        ? "bg-[#FDF2F2] border-[#DC2626] text-[#DC2626]"
+                        : "bg-[#F1F7FA] border-[#D6E6EC] text-[#6A584C] hover:border-[#089E26]"
                     }`}
                   >
                     {selected && <Check className="w-3.5 h-3.5" />}
@@ -394,7 +394,7 @@ export default function BetaTesterLab({
           <div>
             <label
               htmlFor="beta-notes"
-              className="block text-sm font-semibold text-kumkum mb-1.5"
+              className="block text-sm font-semibold text-[#36281F] mb-1.5"
             >
               Additional Observations for Sarvam Team
             </label>
@@ -404,7 +404,7 @@ export default function BetaTesterLab({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g., Bulbul v4 Pro handled 'Glycomet-GP 1' clearly in Hindi, and slowed down nicely for the safety warning."
-              className="w-full px-4 py-3 rounded-xl bg-sandstone-ivory border border-brass/45 text-base text-ink focus:outline-none focus:border-saffron"
+              className="w-full px-4 py-3 rounded-xl bg-[#F8FCFD] border border-[#D6E6EC] text-base text-[#36281F] focus:outline-none focus:border-[#089E26]"
             />
           </div>
 
@@ -414,16 +414,16 @@ export default function BetaTesterLab({
               type="button"
               disabled={exporting}
               onClick={() => handleExport("json")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sandstone-warm hover:bg-brass/25 text-kumkum border border-brass/55 font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F1F7FA] text-[#36281F] border border-[#C9D8DE] font-semibold text-sm transition-colors"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 text-[#D67215]" />
               <span>Export JSON Report</span>
             </button>
             <button
               type="button"
               disabled={exporting}
               onClick={() => handleExport("markdown")}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-kumkum hover:bg-saffron text-sandstone-cream font-semibold text-sm shadow-sm transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#089E26] hover:bg-[#067D1E] text-white font-semibold text-sm shadow-sm transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>Export Markdown Report (.md)</span>
