@@ -24,14 +24,14 @@ export default function ToastNotification({ toast, onDismiss }) {
       <div
         className={`flex items-start gap-2.5 px-4 py-3 rounded-xl border shadow-xl backdrop-blur-sm transition-all ${
           isError
-            ? "bg-[#FDF2F2] border-[#A62626] text-[#A62626]"
-            : "bg-[#ECF7F3] border-[#166B54] text-[#166B54]"
+            ? "bg-[var(--sv-danger-bg)] border-[var(--sv-danger-border)] text-[var(--sv-danger)]"
+            : "bg-[var(--sv-success-bg)] border-[var(--sv-success-border)] text-[var(--sv-success)]"
         }`}
       >
         {isError ? (
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[#A62626]" />
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--sv-danger)]" />
         ) : (
-          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#166B54]" />
+          <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[var(--sv-success)]" />
         )}
         <p className="text-xs sm:text-sm font-medium leading-snug flex-1">
           {toast.message}
@@ -41,7 +41,7 @@ export default function ToastNotification({ toast, onDismiss }) {
           onClick={onDismiss}
           aria-label="Dismiss notification"
           className={`p-1 rounded-md shrink-0 transition-colors ${
-            isError ? "hover:bg-[#F0C2C2]/40" : "hover:bg-[#B5E0D3]/40"
+            isError ? "hover:bg-[var(--sv-danger-border)]/40" : "hover:bg-[var(--sv-success-border)]/40"
           }`}
         >
           <X className="w-3.5 h-3.5" />

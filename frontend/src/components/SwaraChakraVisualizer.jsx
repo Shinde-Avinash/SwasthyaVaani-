@@ -34,6 +34,7 @@ export default function SwaraChakraVisualizer({
   isPlaying,
   isSwitching,
   doctorGender = "male",
+  isDark = false,
   onTogglePlay,
 }) {
   const canvasRef = useRef(null);
@@ -55,6 +56,7 @@ export default function SwaraChakraVisualizer({
     isPlaying,
     isSwitching,
     doctorGender,
+    isDark,
     hueOffset: doctorGender === "female" ? 335 : 195,
     angleOuter: 0,
     angleInner: 0,
@@ -68,12 +70,13 @@ export default function SwaraChakraVisualizer({
   useEffect(() => {
     stateRef.current.isPlaying = isPlaying;
     stateRef.current.isSwitching = isSwitching;
+    stateRef.current.isDark = isDark;
     if (stateRef.current.doctorGender !== doctorGender) {
       stateRef.current.doctorGender = doctorGender;
       // Nudge hue phase toward cool-prism (male) or warm-prism (female)
       stateRef.current.hueOffset = doctorGender === "female" ? 335 : 195;
     }
-  }, [isPlaying, isSwitching, doctorGender]);
+  }, [isPlaying, isSwitching, doctorGender, isDark]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -181,22 +184,26 @@ export default function SwaraChakraVisualizer({
       const h2 = (st.hueOffset + 120) % 360;
       const h3 = (st.hueOffset + 240) % 360;
 
-      // Subtle deep cosmic plum/indigo core contrast so bright stars & rainbow pop on ivory
+      // Subtle deep cosmic core contrast so bright stars & rainbow pop in both light & dark modes
       const contrastGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, 94);
-      contrastGrad.addColorStop(0, "rgba(38, 20, 44, 0.30)");
-      contrastGrad.addColorStop(0.55, "rgba(52, 26, 56, 0.14)");
-      contrastGrad.addColorStop(1, "rgba(52, 26, 56, 0)");
+      contrastGrad.addColorStop(0, st.isDark ? "rgba(11, 19, 25, 0.36)" : "rgba(38, 20, 44, 0.30)");
+      contrastGrad.addColorStop(0.55, st.isDark ? "rgba(18, 29, 38, 0.16)" : "rgba(52, 26, 56, 0.14)");
+      contrastGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = contrastGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, 94, 0, Math.PI * 2);
       ctx.fill();
 
-      const auraAlpha = st.isPlaying ? 0.28 + st.smoothEnergy * 0.24 : 0.16 + idleBreath * 0.06;
+      const auraAlpha = st.isDark
+        ? st.isPlaying ? 0.36 + st.smoothEnergy * 0.28 : 0.24 + idleBreath * 0.08
+        : st.isPlaying ? 0.28 + st.smoothEnergy * 0.24 : 0.16 + idleBreath * 0.06;
+      const auraSat = st.isDark ? 94 : 88;
+      const auraLight = st.isDark ? 62 : 56;
       const auraGrad = ctx.createRadialGradient(cx, cy, 22, cx, cy, auraR);
-      auraGrad.addColorStop(0, `hsla(${h1}, 88%, 56%, ${auraAlpha})`);
-      auraGrad.addColorStop(0.5, `hsla(${h2}, 85%, 56%, ${auraAlpha * 0.55})`);
-      auraGrad.addColorStop(0.82, `hsla(${h3}, 85%, 58%, ${auraAlpha * 0.22})`);
-      auraGrad.addColorStop(1, `hsla(${h3}, 85%, 58%, 0)`);
+      auraGrad.addColorStop(0, `hsla(${h1}, ${auraSat}%, ${auraLight}%, ${auraAlpha})`);
+      auraGrad.addColorStop(0.5, `hsla(${h2}, ${auraSat}%, ${auraLight}%, ${auraAlpha * 0.55})`);
+      auraGrad.addColorStop(0.82, `hsla(${h3}, ${auraSat}%, ${auraLight}%, ${auraAlpha * 0.22})`);
+      auraGrad.addColorStop(1, `hsla(${h3}, ${auraSat}%, ${auraLight}%, 0)`);
       ctx.fillStyle = auraGrad;
       ctx.beginPath();
       ctx.arc(cx, cy, auraR, 0, Math.PI * 2);

@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Loader2, Mic, Send, Sparkles, Square, Volume2, X } from "lucide-react";
-import { TempleCard, ToranaArchHeader } from "./TempleMotifs";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Loader2, Mic, Send, ShieldAlert, Sparkles, Square, Volume2, X } from "lucide-react";
+import { TempleCard } from "./TempleMotifs";
 import { LANGUAGES } from "./GopuramHeader";
 import { getSarvamHeaders } from "../utils/apiKey";
 import { useVoiceRecorder } from "../utils/useVoiceRecorder";
@@ -18,10 +18,13 @@ export default function ReportQAModal({
   language,
   doctorGender = "male",
   onToast,
+  onDictateLatency,
+  onSttLatency,
 }) {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [playingIdx, setPlayingIdx] = useState(null);
+  const [voiceEngine, setVoiceEngine] = useState("stt"); // "stt" | "dictate"
   const [messages, setMessages] = useState([]);
   const endRef = useRef(null);
   const replyAudioRef = useRef(null);
@@ -63,6 +66,7 @@ export default function ReportQAModal({
           history: nextHistory.slice(-6),
           language,
           report_context: result?.raw_extracted_text || result?.summary || "",
+          session_id: result?.session_id || null,
         }),
       });
       if (!res.ok) {
@@ -72,7 +76,12 @@ export default function ReportQAModal({
       const data = await res.json();
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: data.reply },
+        {
+          role: "assistant",
+          content: data.reply,
+          safetyNote: data.prism_safety_note,
+          retrievedChunks: data.retrieved_chunks,
+        },
       ]);
     } catch (err) {
       setMessages((prev) => [
@@ -87,10 +96,27 @@ export default function ReportQAModal({
     }
   };
 
+  const getDictateExtras = useCallback(
+    () => ({
+      language_code: language,
+      mode: "codemix",
+      vocabulary_terms: JSON.stringify(result?.vocabulary_terms || []),
+    }),
+    [language, result?.vocabulary_terms]
+  );
+
   const { isRecording, isTranscribing, toggleRecording } = useVoiceRecorder({
-    onTranscript: (transcript) => {
+    endpoint: voiceEngine === "dictate" ? "/api/dictate" : "/api/stt",
+    getExtraFormData: voiceEngine === "dictate" ? getDictateExtras : undefined,
+    onTranscript: (transcript, ms) => {
+      if (ms !== undefined) onSttLatency?.(ms);
       setInput(transcript);
       sendQuery(transcript);
+    },
+    onDictateResult: (data) => {
+      if (data.dictate_ms !== undefined) onDictateLatency?.(data.dictate_ms);
+      setInput(data.finished_text);
+      sendQuery(data.finished_text);
     },
     onError: (msg) => onToast?.({ type: "error", message: msg }),
   });
@@ -128,7 +154,7 @@ export default function ReportQAModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#36281F]/35 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[var(--sv-overlay-bg)] backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Ask About This Report"
@@ -139,19 +165,19 @@ export default function ReportQAModal({
         className="hidden"
       />
 
-      <TempleCard pillars className="max-w-2xl w-full h-[78vh] max-h-[580px] flex flex-col overflow-hidden shadow-2xl step-enter bg-[#FFFFFF] border border-[#D6E6EC]">
-        {/* Clean White Header Matching Navbar */}
-        <div className="px-5 py-3 bg-[#FFFFFF] border-b border-[#D6E6EC] flex items-center justify-between shrink-0">
+      <TempleCard pillars className="max-w-2xl w-full h-[78vh] max-h-[580px] flex flex-col overflow-hidden shadow-2xl step-enter">
+        {/* Header */}
+        <div className="px-5 py-3 bg-[var(--sv-card-bg)] border-b border-[var(--sv-border)] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#089E26] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-8 h-8 rounded-full bg-[var(--sv-btn-green)] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-display text-lg font-bold leading-tight text-[#36281F]">
+              <h2 className="font-display text-lg font-bold leading-tight text-[var(--sv-text-primary)]">
                 Ask About This Report
               </h2>
-              <p className="text-[11px] text-[#D67215] font-medium">
-                Sarvam 105B + Saaras v4 · Voice & text Q&A in {langLabel}
+              <p className="text-[11px] text-[var(--sv-text-accent-small)] font-medium">
+                Token Factory · EmbeddingGemma 2 · {langLabel}
               </p>
             </div>
           </div>
@@ -159,32 +185,59 @@ export default function ReportQAModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-full text-[#6A584C] hover:text-[#36281F] hover:bg-[#F1F7FA] transition-colors"
+            className="p-1.5 rounded-full text-[var(--sv-text-muted)] hover:text-[var(--sv-text-primary)] hover:bg-[var(--sv-card-subtle)] transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Quick-Tap Starter Chips */}
-        <div className="px-5 py-2.5 border-b border-[#D6E6EC] bg-[#FFFFFF] flex flex-wrap items-center gap-2 shrink-0">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#D67215]">
-            Quick Ask:
-          </span>
-          {STARTER_CHIPS.map((chip) => (
+        {/* Starter Chips + STT vs Dictate Toggle */}
+        <div className="px-5 py-2 border-b border-[var(--sv-border)] bg-[var(--sv-card-bg)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sv-text-accent-small)]">
+              Quick Ask:
+            </span>
+            {STARTER_CHIPS.map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                disabled={sending}
+                onClick={() => sendQuery(chip)}
+                className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--sv-input-bg)] border border-[var(--sv-border)] text-[var(--sv-text-primary)] hover:border-[var(--sv-btn-green)] hover:bg-[var(--sv-btn-green-soft)] hover:text-[var(--sv-btn-green)] transition-colors"
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+
+          <div className="inline-flex items-center bg-[var(--sv-card-subtle)] border border-[var(--sv-border)] rounded-full p-0.5 text-[10px] font-semibold">
             <button
-              key={chip}
               type="button"
-              disabled={sending}
-              onClick={() => sendQuery(chip)}
-              className="px-3 py-1 rounded-full text-xs font-semibold bg-[#FFFFFF] border border-[#D6E6EC] text-[#36281F] hover:border-[#089E26] hover:bg-[#EAF7ED] hover:text-[#067D1E] transition-colors"
+              onClick={() => setVoiceEngine("stt")}
+              className={`px-2 py-0.5 rounded-full transition-all ${
+                voiceEngine === "stt"
+                  ? "bg-[var(--sv-btn-green)] text-white"
+                  : "text-[var(--sv-text-muted)] hover:text-[var(--sv-text-primary)]"
+              }`}
             >
-              {chip}
+              Raw STT (Saaras)
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setVoiceEngine("dictate")}
+              className={`px-2 py-0.5 rounded-full transition-all ${
+                voiceEngine === "dictate"
+                  ? "bg-[var(--sv-btn-green)] text-white"
+                  : "text-[var(--sv-text-muted)] hover:text-[var(--sv-text-primary)]"
+              }`}
+            >
+              Smart Clean (Dictate)
+            </button>
+          </div>
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto temple-scroll px-5 py-3.5 space-y-3 bg-[#FFFFFF]">
+        <div className="flex-1 overflow-y-auto temple-scroll px-5 py-3.5 space-y-3 bg-[var(--sv-card-bg)]">
           {messages.map((m, idx) => (
             <div
               key={idx}
@@ -195,29 +248,46 @@ export default function ReportQAModal({
               <div
                 className={`max-w-[82%] px-3.5 py-2.5 rounded-xl text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "bg-[#089E26] text-white rounded-br-sm shadow-sm"
-                    : "bg-[#F1F7FA] border border-[#D6E6EC] text-[#36281F] rounded-bl-sm"
+                    ? "bg-[var(--sv-btn-green)] text-white rounded-br-sm shadow-sm"
+                    : "bg-[var(--sv-card-subtle)] border border-[var(--sv-border)] text-[var(--sv-text-primary)] rounded-bl-sm"
                 }`}
               >
                 <p>{m.content}</p>
+                {m.safetyNote && (
+                  <div className="mt-2 p-2 rounded-lg bg-[var(--sv-danger-bg)] border border-[var(--sv-danger-border)] text-xs text-[var(--sv-danger)] flex items-start gap-1.5">
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                    <span>{m.safetyNote}</span>
+                  </div>
+                )}
                 {m.role === "assistant" && (
-                  <button
-                    type="button"
-                    onClick={() => handleListen(m.content, idx)}
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#D67215] hover:text-[#089E26] transition-colors"
-                  >
-                    <Volume2 className="w-3.5 h-3.5" />
-                    <span>{playingIdx === idx ? "Playing…" : "Listen"}</span>
-                  </button>
+                  <div className="mt-1.5 flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleListen(m.content, idx)}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sv-text-accent-small)] hover:text-[var(--sv-btn-green)] transition-colors"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>{playingIdx === idx ? "Playing…" : "Listen"}</span>
+                    </button>
+                    {m.retrievedChunks > 0 && (
+                      <span className="text-[10px] text-[var(--sv-text-muted)]">
+                        Grounded in {m.retrievedChunks} report chunks
+                      </span>
+                    )}
+                  </div>
                 )}
               </div>
             </div>
           ))}
           {(sending || isTranscribing) && (
-            <div className="flex items-center gap-2 text-xs text-[#D67215]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#EE8828]" />
+            <div className="flex items-center gap-2 text-xs text-[var(--sv-text-accent-small)]">
+              <Loader2 className="w-4 h-4 animate-spin text-[var(--sv-text-accent)]" />
               <span>
-                {isTranscribing ? "Transcribing your voice…" : "Consulting your report…"}
+                {isTranscribing
+                  ? voiceEngine === "dictate"
+                    ? "Running vocabulary-aware Dictate…"
+                    : "Transcribing your voice…"
+                  : "Consulting your report…"}
               </span>
             </div>
           )}
@@ -230,7 +300,7 @@ export default function ReportQAModal({
             e.preventDefault();
             sendQuery(input);
           }}
-          className="px-5 py-3 border-t border-[#D6E6EC] bg-[#FFFFFF] flex items-center gap-2 shrink-0"
+          className="px-5 py-3 border-t border-[var(--sv-border)] bg-[var(--sv-card-bg)] flex items-center gap-2 shrink-0"
         >
           <input
             type="text"
@@ -239,9 +309,9 @@ export default function ReportQAModal({
             placeholder={
               isRecording
                 ? "Listening… click stop when done"
-                : `Ask or tap mic in ${langLabel}…`
+                : `Ask or tap mic (${voiceEngine === "dictate" ? "Dictate" : "Saaras"}) in ${langLabel}…`
             }
-            className="flex-1 px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#D6E6EC] text-sm text-[#36281F] placeholder:text-[#6A584C] focus:outline-none focus:border-[#089E26] focus:ring-2 focus:ring-[#089E26]/20"
+            className="flex-1 px-3.5 py-2 rounded-xl bg-[var(--sv-input-bg)] border border-[var(--sv-border)] text-sm text-[var(--sv-text-primary)] placeholder:text-[var(--sv-text-muted)] focus:outline-none focus:border-[var(--sv-btn-green)] focus:ring-2 focus:ring-[var(--sv-btn-green)]/20"
           />
           <button
             type="button"
@@ -252,7 +322,7 @@ export default function ReportQAModal({
             className={`p-2.5 rounded-xl border transition-all shrink-0 ${
               isRecording
                 ? "bg-[#DC2626] text-white border-[#DC2626] animate-pulse"
-                : "bg-[#F1F7FA] text-[#36281F] border-[#D6E6EC] hover:border-[#EE8828] hover:text-[#D67215]"
+                : "bg-[var(--sv-card-subtle)] text-[var(--sv-text-primary)] border-[var(--sv-border)] hover:border-[var(--sv-text-accent)] hover:text-[var(--sv-text-accent-small)]"
             }`}
           >
             {isRecording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -260,7 +330,7 @@ export default function ReportQAModal({
           <button
             type="submit"
             disabled={sending || isRecording || !input.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#089E26] hover:bg-[#067D1E] active:bg-[#056A19] text-white text-sm font-semibold disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--sv-btn-green)] hover:bg-[var(--sv-btn-green-hover)] active:bg-[var(--sv-btn-green-active)] text-white text-sm font-semibold disabled:opacity-50 transition-colors"
           >
             <Send className="w-4 h-4" />
             <span>Ask</span>

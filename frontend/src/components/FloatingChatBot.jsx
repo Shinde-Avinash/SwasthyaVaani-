@@ -124,17 +124,17 @@ export default function FloatingChatBot({
 
       {open && (
         <div className="fixed inset-x-3 bottom-20 h-[65vh] max-h-[460px] sm:inset-x-auto sm:right-5 sm:w-[350px] sm:h-[440px] z-50 flex flex-col shadow-2xl rounded-2xl step-enter">
-          <div className="temple-card w-full h-full rounded-2xl flex flex-col overflow-hidden bg-[#FFFFFF] border border-[#D6E6EC]">
-            <div className="px-4 py-2.5 bg-[#FFFFFF] border-b border-[#D6E6EC] flex items-center justify-between shrink-0">
+          <div className="temple-card w-full h-full rounded-2xl flex flex-col overflow-hidden bg-[var(--sv-card-bg)] border border-[var(--sv-border)]">
+            <div className="px-4 py-2.5 bg-[var(--sv-card-bg)] border-b border-[var(--sv-border)] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#089E26] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-8 h-8 rounded-full bg-[var(--sv-btn-green)] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-sm font-bold leading-tight text-[#36281F]">
+                  <div className="text-sm font-bold leading-tight text-[var(--sv-text-primary)]">
                     SwasthyaVaani Assistant
                   </div>
-                  <div className="text-[11px] text-[#D67215] font-medium">
+                  <div className="text-[11px] text-[var(--sv-text-accent-small)] font-medium">
                     Sarvam 105B + Saaras v4 · {langLabel}
                   </div>
                 </div>
@@ -143,13 +143,13 @@ export default function FloatingChatBot({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 aria-label="Close chat"
-                className="p-1.5 rounded-full text-[#6A584C] hover:text-[#36281F] hover:bg-[#F1F7FA] transition-colors"
+                className="p-1.5 rounded-full text-[var(--sv-text-muted)] hover:text-[var(--sv-text-primary)] hover:bg-[var(--sv-card-subtle)] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto temple-scroll p-3 space-y-2.5 bg-[#FFFFFF]">
+            <div className="flex-1 overflow-y-auto temple-scroll p-3 space-y-2.5 bg-[var(--sv-card-bg)]">
               {messages.map((m, idx) => (
                 <div
                   key={idx}
@@ -160,8 +160,8 @@ export default function FloatingChatBot({
                   <div
                     className={`max-w-[85%] px-3 py-2 rounded-xl text-xs sm:text-sm leading-relaxed ${
                       m.role === "user"
-                        ? "bg-[#089E26] text-white rounded-br-sm shadow-sm"
-                        : "bg-[#F1F7FA] border border-[#D6E6EC] text-[#36281F] rounded-bl-sm"
+                        ? "bg-[var(--sv-btn-green)] text-white rounded-br-sm shadow-sm"
+                        : "bg-[var(--sv-card-subtle)] border border-[var(--sv-border)] text-[var(--sv-text-primary)] rounded-bl-sm"
                     }`}
                   >
                     <p>{m.content}</p>
@@ -169,7 +169,7 @@ export default function FloatingChatBot({
                       <button
                         type="button"
                         onClick={() => handleListen(m.content, idx)}
-                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#D67215] hover:text-[#089E26] transition-colors"
+                        className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--sv-text-accent-small)] hover:text-[var(--sv-btn-green)] transition-colors"
                       >
                         <Volume2 className="w-3 h-3" />
                         <span>{playingIdx === idx ? "Playing…" : "Listen"}</span>
@@ -179,8 +179,8 @@ export default function FloatingChatBot({
                 </div>
               ))}
               {(sending || isTranscribing) && (
-                <div className="flex items-center gap-1.5 text-xs text-[#D67215] px-2">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#EE8828]" />
+                <div className="flex items-center gap-1.5 text-xs text-[var(--sv-text-accent-small)] px-2">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--sv-text-accent)]" />
                   <span>{isTranscribing ? "Transcribing voice…" : "Thinking…"}</span>
                 </div>
               )}
@@ -192,7 +192,7 @@ export default function FloatingChatBot({
                 e.preventDefault();
                 sendTextMessage(input);
               }}
-              className="p-2.5 border-t border-[#D6E6EC] bg-[#FFFFFF] flex items-center gap-1.5 shrink-0"
+              className="p-2.5 border-t border-[var(--sv-border)] bg-[var(--sv-card-bg)] flex items-center gap-1.5 shrink-0"
             >
               <input
                 type="text"
@@ -203,7 +203,7 @@ export default function FloatingChatBot({
                     ? "Listening… click stop when done"
                     : `Ask or tap mic in ${langLabel}…`
                 }
-                className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#D6E6EC] text-xs sm:text-sm text-[#36281F] placeholder:text-[#6A584C] focus:outline-none focus:border-[#089E26] focus:ring-2 focus:ring-[#089E26]/20"
+                className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[var(--sv-input-bg)] border border-[var(--sv-border)] text-xs sm:text-sm text-[var(--sv-text-primary)] placeholder:text-[var(--sv-text-muted)] focus:outline-none focus:border-[var(--sv-btn-green)] focus:ring-2 focus:ring-[var(--sv-btn-green)]/20"
               />
               <button
                 type="button"
@@ -214,7 +214,7 @@ export default function FloatingChatBot({
                 className={`p-2 rounded-lg border transition-all shrink-0 ${
                   isRecording
                     ? "bg-[#DC2626] text-white border-[#DC2626] animate-pulse"
-                    : "bg-[#F1F7FA] text-[#36281F] border-[#D6E6EC] hover:border-[#EE8828] hover:text-[#D67215]"
+                    : "bg-[var(--sv-card-subtle)] text-[var(--sv-text-primary)] border-[var(--sv-border)] hover:border-[var(--sv-text-accent)] hover:text-[var(--sv-text-accent-small)]"
                 }`}
               >
                 {isRecording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -222,7 +222,7 @@ export default function FloatingChatBot({
               <button
                 type="submit"
                 disabled={sending || isRecording || !input.trim()}
-                className="p-2 rounded-lg bg-[#089E26] hover:bg-[#067D1E] active:bg-[#056A19] text-white disabled:opacity-50 transition-colors shrink-0"
+                className="p-2 rounded-lg bg-[var(--sv-btn-green)] hover:bg-[var(--sv-btn-green-hover)] active:bg-[var(--sv-btn-green-active)] text-white disabled:opacity-50 transition-colors shrink-0"
                 aria-label="Send message"
               >
                 <Send className="w-4 h-4" />
@@ -239,17 +239,17 @@ export default function FloatingChatBot({
         onClick={() => onOpenChange(!open)}
         title="Ask SwasthyaVaani"
         aria-label="Ask SwasthyaVaani"
-        className="no-print group fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-12 h-12 rounded-full bg-[#089E26] hover:bg-[#067D1E] active:bg-[#056A19] text-white ring-2 ring-white shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all flex items-center justify-center disabled:opacity-60"
+        className="no-print group fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-12 h-12 rounded-full bg-[var(--sv-btn-green)] hover:bg-[var(--sv-btn-green-hover)] active:bg-[var(--sv-btn-green-active)] text-white ring-2 ring-white dark:ring-[#1E2E3A] shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-all flex items-center justify-center disabled:opacity-60"
       >
         {open ? (
           <X className="w-5 h-5 text-white" />
         ) : (
           <div className="relative flex items-center justify-center">
             <MessageCircle className="w-5 h-5 text-white" />
-            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#EE8828] ring-1 ring-white" />
+            <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[var(--sv-text-accent)] ring-1 ring-white" />
           </div>
         )}
-        <span className="pointer-events-none absolute right-14 px-2.5 py-1 rounded-lg bg-[#FFFFFF] border border-[#D6E6EC] text-[#36281F] text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+        <span className="pointer-events-none absolute right-14 px-2.5 py-1 rounded-lg bg-[var(--sv-card-bg)] border border-[var(--sv-border)] text-[var(--sv-text-primary)] text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
           Ask SwasthyaVaani
         </span>
       </button>

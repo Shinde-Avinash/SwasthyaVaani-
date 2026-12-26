@@ -6,14 +6,21 @@ SwasthyaVaani transforms dense English pathology reports and prescriptions (JPG,
 
 ---
 
-## Powered by 4 Sarvam AI APIs
+## Integrated Sarvam AI Ecosystem (11 Products)
 
-| Service | Endpoint / Model | Role in SwasthyaVaani |
+| Product | Endpoint / Model | Direct User Workflow |
 |---|---|---|
-| **Sarvam Document AI** | `/doc-ai/v1/job/parse` (async poll + results) | Extracts text from scanned/digital lab reports and prescriptions |
-| **Sarvam 105B** | `/v1/chat/completions` (`sarvam-105b`, `json_object`) | Simplifies findings, enforces `is_medical_document` guardrail, powers Q&A |
-| **Bulbul v4 Pro** | `/text-to-speech` (`bulbul:v4-pro` / `bulbul:v3` fallback) | Synthesizes empathetic Male/Female doctor voice in 8 Indian languages |
-| **Sarvam Saaras v4** | `/speech-to-text` (`saaras:v4` / `saaras:v3` fallback) | Transcribes spoken patient questions from 16 kHz mono WAV recordings |
+| **Sarvam Document AI** | `/doc-ai/v1/job/parse` & `/translate/document/jobs` | Step 1 OCR extraction & Step 2 *Download Translated Report* |
+| **Sarvam Prism** | `/v2/systemone` (`sarvam-prism`) | Step 1 medical guardrail, Step 2 triage badge, Chat safety check |
+| **Sarvam 105B** | `sarvam-105b` | Steps 2–4 structured clinical simplification & doctor questions |
+| **Token Factory** | `sarvam-105b-conversations` & `embeddinggemma-2` | Low-latency chat routing & session-scoped semantic report Q&A |
+| **Bulbul v4 Pro** | `/text-to-speech` (`SARVAM_TTS_MODEL`) | Step 2 Swara Chakra Player (Male/Female) & Chat `Listen` buttons |
+| **Sarvam Saaras v4** | `/speech-to-text` (`saaras:v4` / `saaras:v3`) | 16 kHz mono WAV voice input in both ChatBots |
+| **Sarvam Dictate** | `/v2/dictate` | Step 4 *Dictate Doctor Visit Notes* & Step 2 Q&A *Smart (Dictate)* toggle |
+| **Mayura & Translate v1** | `/translate` (`mayura:v1`, `sarvam-translate:v1`) | All 22 Indian languages in Navbar & Step 2 `Native \| Roman \| Spoken Form` |
+| **Voice Agents (Samvaad)** | `/voice-agents/v1/calls` | Step 4 *Schedule Reminder Call* & tailored agent script generator |
+| **Content Studio (Dubbing)** | `/dubbing/v1/jobs` | Step 2 *Family Pack* multi-language voice dubbing |
+| **Indus Cowork** | `indus.sarvam.ai/indus` | Step 4 *Send Caregiver Pack to Cowork* (`.md` + `.json` + prompt) |
 
 ---
 
@@ -27,7 +34,8 @@ SwasthyaVaani transforms dense English pathology reports and prescriptions (JPG,
 - **Non-Medical Document Guardrail**: Automatically detects non-medical uploads (e.g., ID cards, event badges) via `is_medical_document` and guides the user back to upload a valid report.
 - **Voice-Enabled ChatBots**: Both the persistent floating **SwasthyaVaani Assistant** and Step 2's **Ask About This Report** modal support voice input (client-side 16 kHz mono PCM WAV conversion via `audioToWav.js` + Saaras STT) and spoken replies (`Listen` via Bulbul TTS).
 - **Bring Your Own Key (BYOK)**: Settings modal (`⚙️` in navbar) stores the user's Sarvam API key in browser `localStorage` and forwards it via `X-Sarvam-Api-Key`.
-- **Beta Tester Lab**: Displays the **Sarvam 4-API Stack** live latency strip, Indian medical pronunciation stress-test replayer, quality ratings, and 1-click `.md` / `.json` feedback report export.
+- **Light / Dark Mode**: Persistent Sun/Moon navbar toggle (`sv-theme`) with zero-flash boot and clean white-paper `@media print` Visit Card output.
+- **Beta Tester Lab**: Focused 4-section Bulbul evaluation suite (Slim Session Latency Strip, Stress-Test Token Replay + Custom Test with Male/Female compare, Structured Hands-On Feedback Form, and `.md`/`.json` Export).
 
 ---
 
@@ -97,12 +105,18 @@ Create `backend/.env` from `backend/.env.example`:
 ```env
 SARVAM_API_KEY=your_sarvam_api_key_here
 SARVAM_BASE_URL=https://api.sarvam.ai
+SARVAM_TOKEN_FACTORY_BASE_URL=https://api.sarvam.ai/v2
 SARVAM_LLM_MODEL=sarvam-105b
+SARVAM_CHAT_MODEL=sarvam-105b-conversations
 SARVAM_TTS_MODEL=bulbul:v4-pro
 SARVAM_TTS_FALLBACK_MODEL=bulbul:v3
 SARVAM_STT_MODEL=saaras:v4
+SARVAM_VOICE_AGENT_ID=
+SARVAM_DUBBING_ENABLED=true
 PORT=8000
 ```
+
+> **Optional Plan & Billing Note**: Standard pay-as-you-go Sarvam API billing applies. **Sarvam Dictate**, **Content Studio (Dubbing API)** (`source minute × target languages`), **Document Translation**, and **Voice Agents (Samvaad)** (`SARVAM_VOICE_AGENT_ID`) may require additional plan access or per-minute billing.
 
 Start the API server:
 

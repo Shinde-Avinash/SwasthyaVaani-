@@ -17,7 +17,17 @@ export default function App() {
   const [voicePreset, setVoicePreset] = useState("warm_doctor");
   const [doctorGender, setDoctorGender] = useState("male");
   const [isVoiceSwitching, setIsVoiceSwitching] = useState(false);
+
+  // Ecosystem Telemetry States
   const [sttMs, setSttMs] = useState(null);
+  const [dictateMs, setDictateMs] = useState(null);
+  const [translateMs, setTranslateMs] = useState(null);
+  const [dubStatus, setDubStatus] = useState(null);
+  const [voiceAgentStatus, setVoiceAgentStatus] = useState(null);
+  const [coworkExported, setCoworkExported] = useState(false);
+  const [docTranslateStatus, setDocTranslateStatus] = useState(null);
+
+  const [uploadedFile, setUploadedFile] = useState(null);
   const [activeTab, setActiveTab] = useState("patient");
   const [currentStep, setCurrentStep] = useState(1);
   const [result, setResult] = useState(null);
@@ -39,8 +49,8 @@ export default function App() {
     "Selected Language";
 
   const uploadStages = [
-    { key: "doc", label: "Reading Report", detail: "Sarvam Document AI" },
-    { key: "llm", label: `Simplifying in ${langName}`, detail: "Sarvam 105B" },
+    { key: "doc", label: "Reading Report", detail: "Sarvam Document AI + Prism" },
+    { key: "llm", label: `Simplifying in ${langName}`, detail: "Sarvam 105B + Embeddings" },
     { key: "tts", label: "Preparing Doctor's Voice", detail: "Bulbul v4 Pro" },
   ];
 
@@ -93,6 +103,7 @@ export default function App() {
 
   const handleAnalyzeFile = (file) => {
     setResult(null);
+    setUploadedFile(file);
     const fd = new FormData();
     fd.append("file", file);
     fd.append("language", language);
@@ -188,13 +199,13 @@ export default function App() {
 
   const handleRestart = () => {
     setResult(null);
+    setUploadedFile(null);
     setToast(null);
     setCurrentStep(1);
   };
 
   return (
     <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col relative bg-transparent">
-      {/* Background content locked (read-only) while loading */}
       <div
         className={`flex-1 min-h-0 flex flex-col ${
           isLocked ? "pointer-events-none select-none" : ""
@@ -210,6 +221,7 @@ export default function App() {
           hasResult={Boolean(result)}
           hasCustomKey={hasCustomKey}
           onOpenSettings={() => setSettingsOpen(true)}
+          isLocked={isLocked}
         />
 
         <main className="flex-1 min-h-0 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-col justify-center gap-2.5 bg-transparent">
@@ -244,10 +256,16 @@ export default function App() {
                 ) : currentStep === 2 && result ? (
                   <AudioExplanationCard
                     result={result}
+                    uploadedFile={uploadedFile}
                     language={language}
                     doctorGender={doctorGender}
                     onDoctorGenderChange={handleDoctorGenderChange}
                     isVoiceSwitching={isVoiceSwitching}
+                    onSttLatency={setSttMs}
+                    onDictateLatency={setDictateMs}
+                    onTranslateLatency={setTranslateMs}
+                    onDubStatusChange={(status, detail) => setDubStatus({ status, detail })}
+                    onDocTranslateStatus={(status, detail) => setDocTranslateStatus(`${status}:${detail}`)}
                     onToast={setToast}
                     qaOpen={qaOpen}
                     onQaOpenChange={setQaOpen}
@@ -272,6 +290,12 @@ export default function App() {
                 ) : currentStep === 4 && result ? (
                   <SafetyStep
                     result={result}
+                    language={language}
+                    onToast={setToast}
+                    onDictateLatency={setDictateMs}
+                    onVoiceAgentStatus={(status, detail) => setVoiceAgentStatus({ status, detail })}
+                    onCoworkExported={() => setCoworkExported(true)}
+                    onOpenSettings={() => setSettingsOpen(true)}
                     onBack={() => setCurrentStep(3)}
                     onRestart={handleRestart}
                   />
@@ -285,23 +309,22 @@ export default function App() {
                 language={language}
                 voicePreset={voicePreset}
                 sttMs={sttMs}
+                dictateMs={dictateMs}
+                translateMs={translateMs}
               />
             </div>
           )}
         </main>
 
-        {/* Slim Single-Line Medical Disclaimer Footer */}
-        <footer className="no-print shrink-0 border-t border-[#D6E6EC] bg-[rgba(255,255,255,0.88)] backdrop-blur-md py-2 px-4 text-center">
-          <p className="max-w-5xl mx-auto text-[11px] text-[#6A584C] sm:truncate">
-            <strong className="text-[#36281F]">Medical Disclaimer:</strong> SwasthyaVaani is an educational explainer powered by Sarvam AI and is not a substitute for professional medical advice. Always consult a qualified physician.
+        <footer className="no-print shrink-0 border-t border-[var(--sv-border)] bg-[var(--sv-surface-glass)] backdrop-blur-md py-2 px-4 text-center">
+          <p className="max-w-5xl mx-auto text-[11px] text-[var(--sv-text-muted)] sm:truncate">
+            <strong className="text-[var(--sv-text-primary)]">Medical Disclaimer:</strong> SwasthyaVaani is an educational explainer powered by Sarvam AI and is not a substitute for professional medical advice. Always consult a qualified physician.
           </p>
         </footer>
       </div>
 
-      {/* Floating 10s Auto-Dismiss Toast Notification */}
       <ToastNotification toast={toast} onDismiss={() => setToast(null)} />
 
-      {/* Persistent Floating General ChatBot */}
       <FloatingChatBot
         language={language}
         doctorGender={doctorGender}
@@ -312,7 +335,6 @@ export default function App() {
         disabled={isLocked}
       />
 
-      {/* BYOK Settings Modal */}
       <SettingsModal
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
@@ -321,20 +343,19 @@ export default function App() {
           setToast({
             type: "success",
             message: hasKey
-              ? "Your Sarvam API key has been saved locally in this browser."
+              ? "Your Sarvam settings have been saved locally in this browser."
               : "Custom Sarvam API key cleared.",
           });
         }}
       />
 
-      {/* Full-Screen Read-Only Loader Overlay */}
       {isLocked && (
         <div
-          className="fixed inset-0 z-50 bg-[#142B34]/25 backdrop-blur-[3px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[var(--sv-overlay-bg)] backdrop-blur-[3px] flex items-center justify-center p-4"
           role="status"
           aria-live="polite"
         >
-          <TempleCard pillars className="max-w-xl w-full overflow-hidden shadow-2xl bg-[#FFFFFF]">
+          <TempleCard pillars className="max-w-xl w-full overflow-hidden shadow-2xl">
             <CulturalLotusLoader
               title={
                 transitionLabel ||

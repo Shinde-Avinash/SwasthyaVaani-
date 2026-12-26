@@ -2,7 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getSarvamHeaders } from "./apiKey";
 import { convertBlobToWav, encodePcmChunksToWav } from "./audioToWav";
 
-export function useVoiceRecorder({ onTranscript, onError }) {
+export function useVoiceRecorder({
+  endpoint = "/api/stt",
+  getExtraFormData,
+  onTranscript,
+  onDictateResult,
+  onError,
+}) {
   const [isRecording, setIsRecording] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
 
@@ -67,8 +73,6 @@ export function useVoiceRecorder({ onTranscript, onError }) {
       pcmChunksRef.current = [];
       startedAtRef.current = performance.now();
 
-      // Capture direct PCM chunks in parallel as a fallback for browsers
-      // whose WebM blobs lack duration metadata for decodeAudioData.
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) {
         try {
@@ -85,9 +89,7 @@ export function useVoiceRecorder({ onTranscript, onError }) {
           };
           src.connect(processor);
           processor.connect(ctx.destination);
-        } catch {
-          // Non-fatal; MediaRecorder + decodeAudioData will still run
-        }
+        } catch {}
       }
 
       const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
@@ -131,21 +133,35 @@ export function useVoiceRecorder({ onTranscript, onError }) {
           const wavFile = new File([wavBlob], "query.wav", { type: "audio/wav" });
           const fd = new FormData();
           fd.append("file", wavFile);
+          if (getExtraFormData) {
+            const extras = getExtraFormData();
+            Object.entries(extras).forEach(([k, v]) => {
+              if (v !== undefined && v !== null) fd.append(k, v);
+            });
+          }
 
-          const res = await fetch("/api/stt", {
+          const res = await fetch(endpoint, {
             method: "POST",
             headers: getSarvamHeaders(),
             body: fd,
           });
           if (!res.ok) {
             const err = await res.json().catch(() => ({}));
-            throw new Error(err.detail || "Speech-to-text failed.");
+            throw new Error(err.detail || "Voice transcription failed.");
           }
           const data = await res.json();
-          if (data.transcript) {
-            onTranscript?.(data.transcript, data.stt_ms);
+          if (endpoint.includes("dictate")) {
+            if (data.finished_text) {
+              onDictateResult?.(data);
+            } else {
+              onError?.("Could not hear clearly. Please try speaking again.");
+            }
           } else {
-            onError?.("Could not hear clearly. Please try speaking again.");
+            if (data.transcript) {
+              onTranscript?.(data.transcript, data.stt_ms);
+            } else {
+              onError?.("Could not hear clearly. Please try speaking again.");
+            }
           }
         } catch (err) {
           onError?.(err.message || "Could not transcribe audio.");
@@ -158,7 +174,6 @@ export function useVoiceRecorder({ onTranscript, onError }) {
       recorder.start();
       setIsRecording(true);
 
-      // Auto-stop at 30 seconds max
       timeoutRef.current = setTimeout(() => {
         stopRecording();
       }, 30000);
@@ -166,7 +181,7 @@ export function useVoiceRecorder({ onTranscript, onError }) {
       cleanupAudio();
       onError?.("Microphone permission denied. Please allow mic access.");
     }
-  }, [cleanupAudio, isRecording, isTranscribing, onError, onTranscript, stopRecording]);
+  }, [cleanupAudio, endpoint, getExtraFormData, isRecording, isTranscribing, onDictateResult, onError, onTranscript, stopRecording]);
 
   const toggleRecording = useCallback(() => {
     if (isRecording) {

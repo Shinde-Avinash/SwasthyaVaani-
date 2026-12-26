@@ -5,7 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SwasthyaVaani / स्वास्थ्यवाणी — Empathetic Medical Explainer</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <meta name="theme-color" content="#18343E" />
+    <meta name="theme-color" content="#F6FAFC" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("sv-theme");
+          var theme = saved === "dark" ? "dark" : "light";
+          var root = document.documentElement;
+          root.dataset.theme = theme;
+          root.classList.toggle("dark", theme === "dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute("content", theme === "dark" ? "#0B1319" : "#F6FAFC");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,7 +28,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="text-[#142B34] antialiased">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

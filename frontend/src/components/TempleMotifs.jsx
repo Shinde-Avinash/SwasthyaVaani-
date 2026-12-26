@@ -9,8 +9,8 @@ export function LotusStethoscopeEmblem({ className = "w-8 h-8" }) {
       className={className}
       aria-hidden="true"
     >
-      <circle cx="32" cy="32" r="30" fill="#FFFFFF" stroke="#245B6E" strokeWidth="1.8" />
-      <circle cx="32" cy="32" r="26" stroke="#8BB1C0" strokeOpacity="0.45" strokeWidth="1" />
+      <circle cx="32" cy="32" r="30" fill="var(--sv-input-bg)" stroke="#245B6E" strokeWidth="1.8" />
+      <circle cx="32" cy="32" r="26" stroke="var(--sv-motif-stroke)" strokeOpacity="0.55" strokeWidth="1" />
       <path
         d="M32 13C27 21 27 28 32 34C37 28 37 21 32 13Z"
         fill="#5D96AA"
@@ -50,7 +50,7 @@ function CarvedPillar({ side = "left" }) {
     <svg
       viewBox="0 0 18 240"
       preserveAspectRatio="none"
-      className={`hidden sm:block absolute top-14 bottom-6 w-3.5 text-[#8BB1C0]/60 pointer-events-none ${
+      className={`hidden sm:block absolute top-14 bottom-6 w-3.5 text-[var(--sv-motif-stroke)]/60 pointer-events-none ${
         side === "left" ? "left-2" : "right-2"
       }`}
       fill="none"
@@ -58,7 +58,7 @@ function CarvedPillar({ side = "left" }) {
     >
       <path d="M2 2 H16 L13 12 H5 Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
       <line x1="6" y1="14" x2="6" y2="226" stroke="currentColor" strokeWidth="1" />
-      <line x1="9" y1="14" x2="9" y2="226" stroke="#245B6E" strokeOpacity="0.25" strokeWidth="1.2" />
+      <line x1="9" y1="14" x2="9" y2="226" stroke="var(--sv-motif-stroke)" strokeOpacity="0.4" strokeWidth="1.2" />
       <line x1="12" y1="14" x2="12" y2="226" stroke="currentColor" strokeWidth="1" />
       <path d="M5 228 H13 L16 238 H2 Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1" />
     </svg>
@@ -67,13 +67,13 @@ function CarvedPillar({ side = "left" }) {
 
 export function ToranaArchHeader({ title, subtitle, badge, leftAction }) {
   return (
-    <div className="relative pt-2 pb-2 px-5 sm:px-7 border-b border-[#D6E6EC] bg-gradient-to-b from-[#F1F7FA]/85 to-transparent rounded-t-2xl shrink-0">
+    <div className="relative pt-2 pb-2 px-5 sm:px-7 border-b border-[var(--sv-border)] bg-gradient-to-b from-[var(--sv-card-subtle)]/85 to-transparent rounded-t-2xl shrink-0">
       {/* Scalloped Torana Arch Crest with Central Kalasha / Lotus Finial */}
       <div className="flex items-center justify-center gap-2 mb-1">
         <svg
           viewBox="0 0 600 18"
           preserveAspectRatio="none"
-          className="w-full h-3.5 text-[#8BB1C0]/75"
+          className="w-full h-3.5 text-[var(--sv-motif-stroke)]/80"
           aria-hidden="true"
         >
           <path
@@ -82,10 +82,10 @@ export function ToranaArchHeader({ title, subtitle, badge, leftAction }) {
             stroke="currentColor"
             strokeWidth="1.3"
           />
-          <path d="M295 10 L300 2 L305 10 Z" fill="#245B6E" fillOpacity="0.85" />
-          <circle cx="300" cy="11" r="2.8" fill="#18343E" />
-          <circle cx="150" cy="10" r="1.8" fill="#8BB1C0" />
-          <circle cx="450" cy="10" r="1.8" fill="#8BB1C0" />
+          <path d="M295 10 L300 2 L305 10 Z" fill="var(--sv-motif-stroke)" fillOpacity="0.9" />
+          <circle cx="300" cy="11" r="2.8" fill="var(--sv-text-accent)" />
+          <circle cx="150" cy="10" r="1.8" fill="var(--sv-motif-stroke)" />
+          <circle cx="450" cy="10" r="1.8" fill="var(--sv-motif-stroke)" />
         </svg>
       </div>
 
@@ -93,12 +93,12 @@ export function ToranaArchHeader({ title, subtitle, badge, leftAction }) {
         <div className="flex items-center gap-2.5 min-w-0">
           {leftAction}
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-            <h2 className="font-display text-lg sm:text-xl font-bold text-[#36281F] tracking-tight">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[var(--sv-text-primary)] tracking-tight">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs text-[#D67215] truncate font-medium">
-                <span className="text-[#8BB1C0] mr-1.5">—</span>
+              <p className="text-xs text-[var(--sv-text-accent-small)] truncate font-medium">
+                <span className="text-[var(--sv-motif-stroke)] mr-1.5">—</span>
                 {subtitle}
               </p>
             )}
@@ -106,11 +106,11 @@ export function ToranaArchHeader({ title, subtitle, badge, leftAction }) {
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          <span className="hidden lg:inline text-[11px] font-medium text-[#D67215] italic">
+          <span className="hidden lg:inline text-[11px] font-medium text-[var(--sv-text-accent-small)] italic">
             सर्वे सन्तु निरामयाः
           </span>
           {badge && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FFF4EA] text-[#D67215] border border-[#EE8828]/45">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--sv-warning-bg)] text-[var(--sv-text-accent-small)] border border-[var(--sv-text-accent)]/45">
               {badge}
             </span>
           )}
@@ -125,7 +125,7 @@ export function TempleCard({ children, className = "", pillars = false }) {
     <div className={`temple-card rounded-2xl ${className}`}>
       {/* Ornamental Corner Jaali / Mandala Filigree */}
       <svg
-        className="absolute top-2 left-2 w-5 h-5 text-[#B6CFDA]/80 pointer-events-none"
+        className="absolute top-2 left-2 w-5 h-5 text-[var(--sv-motif-stroke)]/70 pointer-events-none"
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
@@ -135,7 +135,7 @@ export function TempleCard({ children, className = "", pillars = false }) {
         <circle cx="5.5" cy="5.5" r="1.4" fill="currentColor" />
       </svg>
       <svg
-        className="absolute top-2 right-2 w-5 h-5 text-[#B6CFDA]/80 pointer-events-none"
+        className="absolute top-2 right-2 w-5 h-5 text-[var(--sv-motif-stroke)]/70 pointer-events-none"
         viewBox="0 0 24 24"
         fill="none"
         aria-hidden="true"
@@ -186,8 +186,8 @@ export function CulturalLotusLoader({ title, subtitle, stages, activeStage }) {
       </div>
 
       <div>
-        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#36281F]">{title}</h3>
-        {subtitle && <p className="text-xs sm:text-sm text-[#D67215] font-medium mt-1">{subtitle}</p>}
+        <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--sv-text-primary)]">{title}</h3>
+        {subtitle && <p className="text-xs sm:text-sm text-[var(--sv-text-accent-small)] font-medium mt-1">{subtitle}</p>}
       </div>
 
       {stages && stages.length > 0 && (
@@ -200,10 +200,10 @@ export function CulturalLotusLoader({ title, subtitle, stages, activeStage }) {
                 key={st.key}
                 className={`px-3 py-2 rounded-xl border text-xs transition-all ${
                   active
-                    ? "bg-[#EAF7ED] border-[#089E26] text-[#36281F] shadow-sm font-semibold"
+                    ? "bg-[var(--sv-btn-green-soft)] border-[var(--sv-btn-green)] text-[var(--sv-text-primary)] shadow-sm font-semibold"
                     : done
-                    ? "bg-[#ECF7F3] border-[#B5E0D3] text-[#089E26] font-medium"
-                    : "bg-[#F1F7FA] border-[#D6E6EC] text-[#6A584C]"
+                    ? "bg-[var(--sv-success-bg)] border-[var(--sv-success-border)] text-[var(--sv-btn-green)] font-medium"
+                    : "bg-[var(--sv-card-subtle)] border-[var(--sv-border)] text-[var(--sv-text-muted)]"
                 }`}
               >
                 <div>{idx + 1}. {st.label}</div>

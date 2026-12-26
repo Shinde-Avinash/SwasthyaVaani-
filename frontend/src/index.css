@@ -2,8 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Page Canvas */
+/* Light Mode — Keep Existing Values Unchanged */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
   --sv-page-bg: #F6FAFC;
   --sv-page-bg-gradient:
     radial-gradient(circle at 82% 28%, rgba(209, 233, 240, 0.72) 0%, rgba(226, 241, 246, 0.35) 38%, rgba(246, 250, 252, 0) 68%),
@@ -11,59 +14,117 @@
     radial-gradient(circle at 12% 80%, rgba(227, 240, 245, 0.45) 0%, rgba(248, 252, 253, 0) 55%),
     linear-gradient(135deg, #FFFFFF 0%, #F7FBFC 52%, #EDF6F9 100%);
 
-  /* Card & Surface Backgrounds */
   --sv-card-bg: rgba(255, 255, 255, 0.94);
   --sv-card-subtle: #F1F7FA;
   --sv-card-hover: #E7F2F6;
   --sv-surface-glass: rgba(255, 255, 255, 0.88);
+  --sv-input-bg: #FFFFFF;
 
-  /* Borders & Temple Architecture SVG Accents */
   --sv-border: #D6E6EC;
   --sv-border-strong: #B6CFDA;
   --sv-motif-stroke: #8BB1C0;
   --sv-divider: #CADCE3;
 
-  /* Primary Button Green */
   --sv-btn-green: #089E26;
   --sv-btn-green-hover: #067D1E;
   --sv-btn-green-active: #056A19;
+  --sv-btn-green-soft: #EAF7ED;
   --sv-btn-green-ring: rgba(8, 158, 38, 0.28);
 
-  /* Brand & Action Colors */
   --sv-brand-deep: #36281F;
   --sv-brand-primary: #089E26;
   --sv-brand-hover: #067D1E;
   --sv-brand-soft: #EAF7ED;
   --sv-brand-gradient: linear-gradient(135deg, #089E26 0%, #067D1E 100%);
 
-  /* Typography Colors */
   --sv-text-primary: #36281F;
   --sv-text-secondary: #6A584C;
   --sv-text-accent: #EE8828;
+  --sv-text-accent-small: #D67215;
   --sv-text-accent-dark: #D67215;
   --sv-text-muted: #6A584C;
 
-  /* Progress Bar Colors */
   --sv-progress-green: #089E26;
   --sv-progress-red: #DC2626;
   --sv-progress-blue: #2563EB;
 
-  /* Shadows */
-  --sv-shadow-card: 0 12px 32px rgba(20, 43, 52, 0.07), 0 2px 6px rgba(20, 43, 52, 0.04);
-  --sv-shadow-soft: 0 4px 14px rgba(20, 43, 52, 0.06);
-
-  /* Semantic Medical Status Colors */
   --sv-success: #166B54;
   --sv-success-bg: #ECF7F3;
   --sv-success-border: #B5E0D3;
-
   --sv-warning: #A66310;
   --sv-warning-bg: #FDF6E9;
   --sv-warning-border: #EDD3A1;
-
   --sv-danger: #A62626;
   --sv-danger-bg: #FDF2F2;
   --sv-danger-border: #F0C2C2;
+
+  --sv-shadow-card: 0 12px 32px rgba(20, 43, 52, 0.07), 0 2px 6px rgba(20, 43, 52, 0.04);
+  --sv-shadow-soft: 0 4px 14px rgba(20, 43, 52, 0.06);
+  --sv-overlay-bg: rgba(20, 43, 52, 0.35);
+  --sv-scrollbar-track: #EDF5F8;
+  --sv-scrollbar-thumb: #BDD3DC;
+}
+
+/* Dark Mode — Serene Midnight Slate + Brand Green, Warm Ivory & Orange */
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --sv-page-bg: #0B1319;
+  --sv-page-bg-gradient:
+    radial-gradient(circle at 82% 24%, rgba(28, 72, 92, 0.42) 0%, rgba(16, 40, 54, 0.2) 40%, rgba(11, 19, 25, 0) 68%),
+    radial-gradient(circle at 18% 82%, rgba(24, 58, 72, 0.32) 0%, rgba(11, 19, 25, 0) 58%),
+    linear-gradient(135deg, #0B1319 0%, #0F1A22 52%, #0C1720 100%);
+
+  --sv-card-bg: rgba(18, 29, 38, 0.94);
+  --sv-card-subtle: #182733;
+  --sv-card-hover: #213444;
+  --sv-surface-glass: rgba(14, 24, 32, 0.88);
+  --sv-input-bg: #101C26;
+
+  --sv-border: #263B49;
+  --sv-border-strong: #375468;
+  --sv-motif-stroke: #567B91;
+  --sv-divider: #2A404F;
+
+  --sv-btn-green: #0AA82A;
+  --sv-btn-green-hover: #0CC432;
+  --sv-btn-green-active: #088F24;
+  --sv-btn-green-soft: rgba(10, 168, 42, 0.16);
+  --sv-btn-green-ring: rgba(10, 168, 42, 0.32);
+
+  --sv-brand-deep: #F3EFEA;
+  --sv-brand-primary: #0AA82A;
+  --sv-brand-hover: #0CC432;
+  --sv-brand-soft: rgba(10, 168, 42, 0.16);
+  --sv-brand-gradient: linear-gradient(135deg, #0AA82A 0%, #088F24 100%);
+
+  --sv-text-primary: #F3EFEA;
+  --sv-text-secondary: #A4B5C0;
+  --sv-text-accent: #F69A3E;
+  --sv-text-accent-small: #F5A34E;
+  --sv-text-accent-dark: #F5A34E;
+  --sv-text-muted: #A4B5C0;
+
+  --sv-progress-green: #22C55E;
+  --sv-progress-red: #F87171;
+  --sv-progress-blue: #60A5FA;
+
+  --sv-success: #4ADE80;
+  --sv-success-bg: rgba(22, 107, 84, 0.24);
+  --sv-success-border: #287D64;
+  --sv-warning: #FBBF24;
+  --sv-warning-bg: rgba(166, 99, 16, 0.22);
+  --sv-warning-border: #99651E;
+  --sv-danger: #F87171;
+  --sv-danger-bg: rgba(166, 38, 38, 0.24);
+  --sv-danger-border: #8F3232;
+
+  --sv-shadow-card: 0 16px 40px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --sv-shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --sv-overlay-bg: rgba(4, 9, 13, 0.65);
+  --sv-scrollbar-track: #101B24;
+  --sv-scrollbar-thumb: #314B5C;
 }
 
 html,
@@ -82,12 +143,18 @@ body,
     color: var(--sv-text-primary);
     font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Bengali", "Noto Sans Gujarati", sans-serif;
   }
+
+  select option,
+  select optgroup {
+    background-color: var(--sv-input-bg);
+    color: var(--sv-text-primary);
+  }
 }
 
 /* Soft Cool Scrollbar */
 .temple-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #BDD3DC #EDF5F8;
+  scrollbar-color: var(--sv-scrollbar-thumb) var(--sv-scrollbar-track);
 }
 
 .temple-scroll::-webkit-scrollbar {
@@ -96,21 +163,21 @@ body,
 }
 
 .temple-scroll::-webkit-scrollbar-track {
-  background: #EDF5F8;
+  background: var(--sv-scrollbar-track);
   border-radius: 9999px;
 }
 
 .temple-scroll::-webkit-scrollbar-thumb {
-  background: #BDD3DC;
+  background: var(--sv-scrollbar-thumb);
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--sv-border);
 }
 
 .temple-scroll::-webkit-scrollbar-thumb:hover {
-  background: #8BB1C0;
+  background: var(--sv-motif-stroke);
 }
 
-/* Crisp White Marble & Water-Stone Card with double-line cool border */
+/* Crisp Marble & Water-Stone Card with double-line border */
 .temple-card {
   position: relative;
   background: var(--sv-card-bg);
@@ -181,11 +248,18 @@ body,
   #root {
     background: #FFFFFF !important;
     background-image: none !important;
+    color: #1A1A1A !important;
   }
   .no-print {
     display: none !important;
   }
   .print-only {
     display: block !important;
+    background: #FFFFFF !important;
+    color: #1A1A1A !important;
+  }
+  .print-only * {
+    color: #1A1A1A !important;
+    border-color: #CBD5E1 !important;
   }
 }
