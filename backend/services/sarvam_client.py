@@ -405,6 +405,24 @@ Document text:
         last_error: Optional[SarvamAPIError] = None
         speaker = "ritu" if doctor_gender == "female" else "shubh"
 
+        # Bulbul TTS natively supports the 11 core languages; map the 12 extended
+        # Sarvam Translate languages to their closest phonetic/script Bulbul sibling.
+        extended_tts_map = {
+            "kok-IN": "mr-IN",
+            "as-IN": "bn-IN",
+            "mni-IN": "bn-IN",
+            "brx-IN": "hi-IN",
+            "doi-IN": "hi-IN",
+            "ks-IN": "hi-IN",
+            "mai-IN": "hi-IN",
+            "ne-IN": "hi-IN",
+            "sa-IN": "hi-IN",
+            "sat-IN": "hi-IN",
+            "sd-IN": "hi-IN",
+            "ur-IN": "hi-IN",
+        }
+        tts_language = language if language in MAYURA_LANGUAGES else extended_tts_map.get(language, "hi-IN")
+
         async with httpx.AsyncClient(timeout=45.0) as client:
             for idx, model_name in enumerate(models_to_try):
                 if not model_name:
@@ -412,7 +430,7 @@ Document text:
                 for text_candidate in (clipped_script, clipped_script[:480]):
                     payload: Dict[str, Any] = {
                         "inputs": [text_candidate],
-                        "target_language_code": language,
+                        "target_language_code": tts_language,
                         "model": model_name,
                         "speaker": speaker,
                         "pace": pace,
@@ -1038,7 +1056,7 @@ Document text:
         audio_bytes = base64.b64decode(audio_base64)
         async with httpx.AsyncClient(timeout=45.0) as client:
             create_resp = await client.post(
-                f"{self.base_url}/dubbing/v1/jobs",
+                f"{self.base_url}/dubbing/jobs",
                 headers=self._headers(key),
                 json={
                     "editor_flow": False,
@@ -1046,37 +1064,32 @@ Document text:
                     "target_langs": target_languages,
                 },
             )
-            if create_resp.status_code == 404:
-                create_resp = await client.post(
-                    f"{self.base_url}/jobs",
-                    headers=self._headers(key),
-                    json={
-                        "editor_flow": False,
-                        "src_lang": source_language,
-                        "target_langs": target_languages,
-                    },
-                )
             self._raise_for_sarvam_status(create_resp, "Sarvam Dubbing Create Job")
-            job_data = create_resp.json()
+            raw_json = create_resp.json()
+            job_data = raw_json.get("data") if isinstance(raw_json.get("data"), dict) else raw_json
             job_id = job_data.get("job_id") or job_data.get("id")
             upload_url = job_data.get("upload_url")
+            if not job_id:
+                raise SarvamAPIError("Sarvam Dubbing did not return a job_id.", status_code=502)
             if upload_url:
+                put_headers = {"Content-Type": "audio/wav"}
+                if "blob.core.windows.net" in upload_url:
+                    put_headers["x-ms-blob-type"] = "BlockBlob"
                 put_resp = await client.put(
                     upload_url,
-                    headers={"x-ms-blob-type": "BlockBlob", "Content-Type": "audio/wav"},
+                    headers=put_headers,
                     content=audio_bytes,
                 )
                 if put_resp.status_code >= 400:
-                    raise SarvamAPIError("Failed to upload audio to Sarvam Dubbing storage.", status_code=502)
+                    raise SarvamAPIError(
+                        f"Failed to upload audio to Sarvam Dubbing storage (HTTP {put_resp.status_code}).",
+                        status_code=502,
+                    )
             start_resp = await client.post(
-                f"{self.base_url}/dubbing/v1/jobs/{job_id}/start",
+                f"{self.base_url}/dubbing/jobs/{job_id}/start",
                 headers=self._headers(key),
             )
-            if start_resp.status_code == 404:
-                start_resp = await client.post(
-                    f"{self.base_url}/jobs/{job_id}/start",
-                    headers=self._headers(key),
-                )
+            self._raise_for_sarvam_status(start_resp, "Sarvam Dubbing Start Job")
         return {
             "job_id": str(job_id),
             "status": "started",
@@ -1089,25 +1102,23 @@ Document text:
         key = self.resolve_key(api_key)
         async with httpx.AsyncClient(timeout=20.0) as client:
             live_resp = await client.get(
-                f"{self.base_url}/dubbing/v1/jobs/{job_id}/live-status",
+                f"{self.base_url}/dubbing/jobs/{job_id}/live-status",
                 headers=self._headers(key),
             )
-            if live_resp.status_code == 404:
-                live_resp = await client.get(
-                    f"{self.base_url}/jobs/{job_id}/live-status",
-                    headers=self._headers(key),
-                )
             self._raise_for_sarvam_status(live_resp, "Sarvam Dubbing Status")
-            live_data = live_resp.json()
+            raw_live = live_resp.json()
+            live_data = raw_live.get("data") if isinstance(raw_live.get("data"), dict) else raw_live
             downloads: Dict[str, str] = {}
             status = str(live_data.get("status", "processing"))
             if status.lower() in ("completed", "succeeded"):
                 exp_resp = await client.get(
-                    f"{self.base_url}/dubbing/v1/jobs/{job_id}/export-status",
+                    f"{self.base_url}/dubbing/jobs/{job_id}/export-status",
                     headers=self._headers(key),
                 )
                 if exp_resp.status_code == 200:
-                    downloads = exp_resp.json().get("downloads") or {}
+                    raw_exp = exp_resp.json()
+                    exp_data = raw_exp.get("data") if isinstance(raw_exp.get("data"), dict) else raw_exp
+                    downloads = exp_data.get("downloads") or {}
             return {
                 "job_id": job_id,
                 "status": status,

@@ -36,6 +36,7 @@ export default function UploadMandapa({
           <button
             type="button"
             onClick={() => onVoicePresetChange("warm_doctor")}
+            title="Standard, reassuring doctor pace (Default)"
             className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               voicePreset === "warm_doctor"
                 ? "bg-[var(--sv-btn-green)] hover:bg-[var(--sv-btn-green-hover)] text-white shadow-sm"
@@ -44,14 +45,15 @@ export default function UploadMandapa({
           >
             <Stethoscope className="w-3.5 h-3.5" />
             <span>Warm Family Doctor</span>
-            <span className="hidden sm:inline text-[11px] opacity-85 font-normal">
-              · Calm & clear
+            <span className="hidden sm:inline text-[11px] opacity-90 font-normal">
+              · Default · Normal pace
             </span>
           </button>
 
           <button
             type="button"
             onClick={() => onVoicePresetChange("gentle_caregiver")}
+            title="Slower, extra-clear pace designed for elderly listeners"
             className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
               voicePreset === "gentle_caregiver"
                 ? "bg-[var(--sv-btn-green)] hover:bg-[var(--sv-btn-green-hover)] text-white shadow-sm"
@@ -59,9 +61,9 @@ export default function UploadMandapa({
             }`}
           >
             <Heart className="w-3.5 h-3.5" />
-            <span>Gentle Caregiver (Seniors)</span>
-            <span className="hidden sm:inline text-[11px] opacity-85 font-normal">
-              · Slower pace
+            <span>Gentle Caregiver</span>
+            <span className="hidden sm:inline text-[11px] opacity-90 font-normal">
+              · Slower for elders
             </span>
           </button>
         </div>
