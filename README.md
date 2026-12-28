@@ -31,7 +31,7 @@
 <img width="1919" height="1078" alt="1" src="https://github.com/user-attachments/assets/5750797f-f688-44c3-aeef-64ab63625c52" />
 <img width="1919" height="1078" alt="3" src="https://github.com/user-attachments/assets/52a8a5eb-9ede-446f-ac9f-63d93138bbbc" />
 
-## SwasthyaVaani · स्वास्थ्यवाणी Video
+## SwasthyaVaani (स्वास्थ्यवाणी) Video
 Link: https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing
 ##
 
