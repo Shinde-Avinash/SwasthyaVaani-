@@ -1,4 +1,5 @@
-# <img width="251" height="53" alt="Screenshot 2026-12-28 214928" src="https://github.com/user-attachments/assets/ee5a1d71-8ee1-4dea-a6dd-d5d711f209ad" /> SwasthyaVaani · स्वास्थ्यवाणी
+## <img width="251" height="53" alt="Screenshot 2026-12-28 214928" src="https://github.com/user-attachments/assets/ee5a1d71-8ee1-4dea-a6dd-d5d711f209ad" /> 
+SwasthyaVaani · स्वास्थ्यवाणी
 
 > **Calm, plain-language regional voice & visual explainer for Indian lab reports and prescriptions — built for the Sarvam AI Year-End Hackathon (Beta Testers Track).**
 
