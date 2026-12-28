@@ -29,14 +29,9 @@
 ---
 ## 1. Sressnshots
 <img width="1919" height="1078" alt="1" src="https://github.com/user-attachments/assets/5750797f-f688-44c3-aeef-64ab63625c52" />
-<img width="1919" height="1078" alt="2" src="https://github.com/user-attachments/assets/d3dc9a7c-6ad6-4a33-ac53-4762ec484e02" />
 <img width="1919" height="1078" alt="3" src="https://github.com/user-attachments/assets/52a8a5eb-9ede-446f-ac9f-63d93138bbbc" />
-<img width="1919" height="1078" alt="4" src="https://github.com/user-attachments/assets/14232767-f88e-4bbd-9041-d47dae40b48f" />
-<img width="1919" height="1078" alt="5" src="https://github.com/user-attachments/assets/7b32dc6a-6c44-4794-a92d-374b99ff9725" />
-<img width="1919" height="1078" alt="6" src="https://github.com/user-attachments/assets/de06e94c-32c6-4c93-85fb-b5a2677b2f47" />
 
-
-## SwasthyaVaani · स्वास्थ्यवाणी Video Demo: https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing
+## SwasthyaVaani · स्वास्थ्यवाणी Video Link: https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing
 
 ## 2. The 30-Second Overview
 
