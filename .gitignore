@@ -3,6 +3,7 @@
 .env.local
 .env.*.local
 backend/.env
+run.md
 
 # Python / FastAPI
 __pycache__/
