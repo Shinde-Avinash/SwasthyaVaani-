@@ -1,8 +1,13 @@
-## <p align="center"><img width="251" height="53" alt="Screenshot 2026-12-28 214928" src="https://github.com/user-attachments/assets/ee5a1d71-8ee1-4dea-a6dd-d5d711f209ad" /> </p>
+<p align="center">
+  <img width="251" height="53" alt="SwasthyaVaani Logo" src="https://github.com/user-attachments/assets/ee5a1d71-8ee1-4dea-a6dd-d5d711f209ad" />
+</p>
+
+# SwasthyaVaani · स्वास्थ्यवाणी
 
 > **Calm, plain-language regional voice & visual explainer for Indian lab reports and prescriptions — built for the Sarvam AI Year-End Hackathon (Beta Testers Track).**
 
 [![Hackathon](https://img.shields.io/badge/Sarvam%20AI-Year--End%20Hackathon%20%C2%B7%20Beta%20Testers-089E26?style=flat-square)](#2-the-30-second-overview)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20on%20Google%20Drive-DC2626?style=flat-square)](https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing)
 [![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20%2B%20Tailwind-2563EB?style=flat-square)](#9-local-setup--environment-variables)
 [![Backend](https://img.shields.io/badge/Backend-Python%203.10%2B%20%C2%B7%20FastAPI-166B54?style=flat-square)](#7-fastapi-endpoint-reference)
 [![Languages](https://img.shields.io/badge/Languages-All%2022%20Indian%20Languages%20%2B%20en--IN-EE8828?style=flat-square)](#4-sarvam-ai-product-integration-table)
@@ -22,18 +27,11 @@
 8. [2-Minute Reviewer / Judge Demo Script](#8-2-minute-reviewer--judge-demo-script)
 9. [Local Setup & Environment Variables](#9-local-setup--environment-variables)
 10. [Project Directory Tree](#10-project-directory-tree)
-11. [Media & Screenshots](#11-media--screenshots)
+11. [Media, Screenshots & Demo Video](#11-media-screenshots--demo-video)
 12. [Privacy, Safety & Known Limitations](#12-privacy-safety--known-limitations)
 13. [Team & Credits](#13-team--credits)
 
 ---
-## 1. Sressnshots
-<img width="1919" height="1078" alt="1" src="https://github.com/user-attachments/assets/5750797f-f688-44c3-aeef-64ab63625c52" />
-<img width="1919" height="1078" alt="3" src="https://github.com/user-attachments/assets/52a8a5eb-9ede-446f-ac9f-63d93138bbbc" />
-
-## SwasthyaVaani (स्वास्थ्यवाणी) Video
-Link: https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing
-##
 
 ## 2. The 30-Second Overview
 
@@ -268,15 +266,23 @@ SwasthyaVaani/
 │   └── vite.config.js
 ├── Report/                          # Sample pathology report test images
 ├── .gitignore
-├── README.md
-└── run.md
+└── README.md
 ```
 
 ---
 
-## 11. Media & Screenshots
+## 11. Media, Screenshots & Demo Video
 
-No UI screenshots or demo GIFs are currently committed in the repository. Add captured screenshots (e.g., `docs/step1-upload.png`, `docs/step2-swara-chakra.png`, `docs/dark-mode.png`, `docs/beta-tester-lab.png`) before final submission.
+### Demo Walkthrough Video
+- **Watch on Google Drive:** [SwasthyaVaani (स्वास्थ्यवाणी) End-to-End Demo](https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing)
+
+### Application Screenshots
+
+**Patient Guide — Upload & Voice Explanation Flow**
+<img width="1919" height="1078" alt="SwasthyaVaani Screenshot 1" src="https://github.com/user-attachments/assets/5750797f-f688-44c3-aeef-64ab63625c52" />
+
+**Swara Chakra Voice Player, Summary & Guided Steps**
+<img width="1919" height="1078" alt="SwasthyaVaani Screenshot 2" src="https://github.com/user-attachments/assets/52a8a5eb-9ede-446f-ac9f-63d93138bbbc" />
 
 ---
 
