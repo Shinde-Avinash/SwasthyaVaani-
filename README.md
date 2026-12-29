@@ -8,7 +8,7 @@
 
 [![Live App](https://img.shields.io/badge/Live%20App-swasthyavaani--5qzp.onrender.com-089E26?style=flat-square)](https://swasthyavaani-5qzp.onrender.com/)
 [![Hackathon](https://img.shields.io/badge/Sarvam%20AI-Year--End%20Hackathon%20%C2%B7%20Beta%20Testers-089E26?style=flat-square)](#2-the-30-second-overview)
-[![Demo Video](https://img.shields.io/badge/Demo%20Video-1080p%20Walkthrough%20(MP4)-DC2626?style=flat-square)](docs/swasthyavaani-demo.mp4)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%201080p%20on%20Google%20Drive-DC2626?style=flat-square)](https://drive.google.com/file/d/1xyQpZ-zre8oe1k0LBrrl_PUM7kguL4rL/view?usp=sharing)
 [![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20%2B%20Tailwind-2563EB?style=flat-square)](#9-local-setup--environment-variables)
 [![Backend](https://img.shields.io/badge/Backend-Python%203.10%2B%20%C2%B7%20FastAPI-166B54?style=flat-square)](#7-fastapi-endpoint-reference)
 [![Languages](https://img.shields.io/badge/Languages-All%2022%20Indian%20Languages%20%2B%20en--IN-EE8828?style=flat-square)](#4-sarvam-ai-product-integration-table)
@@ -280,8 +280,13 @@ SwasthyaVaani/
 ## 11. Media, Screenshots & Demo Video
 
 ### Demo Walkthrough Video (1080p Full HD · Synced Bulbul Voiceover)
-- **Watch / Download:** [swasthyavaani-demo.mp4 (1920×1080 · 1m 48s)](docs/swasthyavaani-demo.mp4) · [Raw GitHub Download](https://raw.githubusercontent.com/Shinde-Avinash/SwasthyaVaani-/main/docs/swasthyavaani-demo.mp4)
-  *(Covers Settings BYOK → Sample CBC Upload → Lotus Loader → Swara Chakra Male/Female Doctor Voices → Mayura Roman Hinglish → Ask About This Report → Step 3 Parameters → Step 4 Safety & Dark Mode → Beta Tester Lab.)*
+
+- **▶️ Watch Online (No Download Needed):** [SwasthyaVaani 1080p Demo Video on Google Drive](https://drive.google.com/file/d/1xyQpZ-zre8oe1k0LBrrl_PUM7kguL4rL/view?usp=sharing)
+- **📦 Direct Repo Copy:** [docs/swasthyavaani-demo.mp4 (1920×1080 · 1m 48s · 4.2 MB)](docs/swasthyavaani-demo.mp4) · [Raw Download](https://raw.githubusercontent.com/Shinde-Avinash/SwasthyaVaani-/main/docs/swasthyavaani-demo.mp4)
+
+> *Walkthrough covers: Settings BYOK → Sample CBC Upload → Cultural Lotus Loader → Swara Chakra Male & Female Doctor Voices → Mayura Roman (Hinglish) → Ask About This Report → Step 3 Lab Parameters → Step 4 Safety & Dark Mode → Beta Tester Lab.*
+
+[![Watch SwasthyaVaani 1080p Demo](https://github.com/user-attachments/assets/52a8a5eb-9ede-446f-ac9f-63d93138bbbc)](https://drive.google.com/file/d/1xyQpZ-zre8oe1k0LBrrl_PUM7kguL4rL/view?usp=sharing)
 
 ### Application Screenshots
 
