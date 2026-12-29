@@ -6,6 +6,7 @@
 
 > **Calm, plain-language regional voice & visual explainer for Indian lab reports and prescriptions — built for the Sarvam AI Year-End Hackathon (Beta Testers Track).**
 
+[![Live App](https://img.shields.io/badge/Live%20App-swasthyavaani--5qzp.onrender.com-089E26?style=flat-square)](https://swasthyavaani-5qzp.onrender.com/)
 [![Hackathon](https://img.shields.io/badge/Sarvam%20AI-Year--End%20Hackathon%20%C2%B7%20Beta%20Testers-089E26?style=flat-square)](#2-the-30-second-overview)
 [![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20on%20Google%20Drive-DC2626?style=flat-square)](https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing)
 [![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20%2B%20Tailwind-2563EB?style=flat-square)](#9-local-setup--environment-variables)
@@ -146,7 +147,7 @@ flowchart TD
 
 ## 8. 2-Minute Reviewer / Judge Demo Script
 
-1. Open `http://localhost:5173` and click **`⚙️` Settings** in the top-right to verify or paste your Sarvam API key (or rely on `backend/.env`).
+1. Open the live app at **https://swasthyavaani-5qzp.onrender.com/** (or `http://localhost:5173` locally) and click **`⚙️` Settings** in the top-right to verify or paste your Sarvam API key (if not already configured on the server).
 2. **Guardrail Check:** Upload any non-medical image (e.g., an event badge or screenshot) → confirm Step 2 explains it is not a medical report and blocks Steps 3–4.
 3. **Upload Sample Report:** Return to Step 1, keep **Warm Family Doctor · Default · Normal pace**, and upload an anonymized lab report or prescription.
 4. **Step 2 (Voice Guide):** Click **Play** on the **Swara Chakra** visualizer, switch **Male Doctor ↔ Female Doctor**, test **`0.85x Slow`**, toggle **Roman (Hinglish)** / **Spoken Form**, and open **WhatsApp** / **Save Audio** / **Family Pack**.
@@ -265,8 +266,11 @@ SwasthyaVaani/
 │   ├── tailwind.config.js
 │   └── vite.config.js
 ├── Report/                          # Sample pathology report test images
+├── .dockerignore
 ├── .gitignore
-└── README.md
+├── Dockerfile                       # Multi-stage React + FastAPI single-app container
+├── README.md
+└── render.yaml                      # Render.com 1-click free Blueprint config
 ```
 
 ---
