@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: swasthyavaani
+    runtime: docker
+    plan: free
+    branch: main
+    healthCheckPath: /health
+    envVars:
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: SARVAM_BASE_URL
+        value: https://api.sarvam.ai
+      - key: SARVAM_TOKEN_FACTORY_BASE_URL
+        value: https://api.sarvam.ai/v2
+      - key: SARVAM_LLM_MODEL
+        value: sarvam-105b
+      - key: SARVAM_CHAT_MODEL
+        value: sarvam-105b-conversations
+      - key: SARVAM_TTS_MODEL
+        value: bulbul:v4-pro
+      - key: SARVAM_TTS_FALLBACK_MODEL
+        value: bulbul:v3
+      - key: SARVAM_STT_MODEL
+        value: saaras:v4
+      - key: SARVAM_DUBBING_ENABLED
+        value: "true"
+      - key: USE_MOCK_SARVAM
+        value: "false"
