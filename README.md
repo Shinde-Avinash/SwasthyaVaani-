@@ -8,7 +8,7 @@
 
 [![Live App](https://img.shields.io/badge/Live%20App-swasthyavaani--5qzp.onrender.com-089E26?style=flat-square)](https://swasthyavaani-5qzp.onrender.com/)
 [![Hackathon](https://img.shields.io/badge/Sarvam%20AI-Year--End%20Hackathon%20%C2%B7%20Beta%20Testers-089E26?style=flat-square)](#2-the-30-second-overview)
-[![Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20on%20Google%20Drive-DC2626?style=flat-square)](https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-1080p%20Walkthrough%20(MP4)-DC2626?style=flat-square)](docs/swasthyavaani-demo.mp4)
 [![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%20%2B%20Tailwind-2563EB?style=flat-square)](#9-local-setup--environment-variables)
 [![Backend](https://img.shields.io/badge/Backend-Python%203.10%2B%20%C2%B7%20FastAPI-166B54?style=flat-square)](#7-fastapi-endpoint-reference)
 [![Languages](https://img.shields.io/badge/Languages-All%2022%20Indian%20Languages%20%2B%20en--IN-EE8828?style=flat-square)](#4-sarvam-ai-product-integration-table)
@@ -265,6 +265,8 @@ SwasthyaVaani/
 │   ├── postcss.config.js
 │   ├── tailwind.config.js
 │   └── vite.config.js
+├── docs/
+│   └── swasthyavaani-demo.mp4       # Synced 1080p Full HD demo video with Bulbul voiceover
 ├── Report/                          # Sample pathology report test images
 ├── .dockerignore
 ├── .gitignore
@@ -277,8 +279,9 @@ SwasthyaVaani/
 
 ## 11. Media, Screenshots & Demo Video
 
-### Demo Walkthrough Video
-- **Watch on Google Drive:** [SwasthyaVaani (स्वास्थ्यवाणी) End-to-End Demo](https://drive.google.com/file/d/17UoBEPhYixAKGXOHs2wd6OaUxSqRvgDe/view?usp=sharing)
+### Demo Walkthrough Video (1080p Full HD · Synced Bulbul Voiceover)
+- **Watch / Download:** [swasthyavaani-demo.mp4 (1920×1080 · 1m 48s)](docs/swasthyavaani-demo.mp4) · [Raw GitHub Download](https://raw.githubusercontent.com/Shinde-Avinash/SwasthyaVaani-/main/docs/swasthyavaani-demo.mp4)
+  *(Covers Settings BYOK → Sample CBC Upload → Lotus Loader → Swara Chakra Male/Female Doctor Voices → Mayura Roman Hinglish → Ask About This Report → Step 3 Parameters → Step 4 Safety & Dark Mode → Beta Tester Lab.)*
 
 ### Application Screenshots
 
@@ -304,5 +307,9 @@ SwasthyaVaani/
 
 ## 13. Team & Credits
 
-- **Author:** Avi (`Shinde-Avinash` · `SwasthyaVaani`)
+- **Project:** SwasthyaVaani · स्वास्थ्यवाणी
+- **Team:** **VRS Foundation**
+  - **Avinash Shinde** — shindeavinashr2015@gmail.com · [github.com/Shinde-Avinash](https://github.com/Shinde-Avinash/)
+  - **Shubham Garad** — garadshubham928@gmail.com · [github.com/garadshubham928](https://github.com/garadshubham928)
+  - **Vijay Shinde** — shindevijay595@gmail.com · [github.com/VijayShinde1996](https://github.com/VijayShinde1996)
 - **Powered by:** [Sarvam AI](https://www.sarvam.ai/) (Year-End Hackathon · Beta Testers Track)
